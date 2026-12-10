@@ -6,7 +6,7 @@
    el navegador instala un service worker nuevo y se rehace la caché. */
 self.window = self;
 importScripts("media/disponibles.js");
-const VERSION = "tapis-" + (self.MEDIA_VERSION || "0") + "-e4";
+const VERSION = "tapis-" + (self.MEDIA_VERSION || "0") + "-e5";
 const CORE = [
   "./", "index.html", "presenter.html", "styles.css", "data.js", "app.js", "media/disponibles.js",
   "fonts/fonts.css", "fonts/fraunces-latin.woff2", "fonts/fraunces-latin-ext.woff2",

@@ -66,6 +66,17 @@ Sitio estático sin build:
 - Los vídeos se reproducen sin sonido (`muted`), porque se procesan sin audio.
 - Colores por capítulo inspirados en el aserrín teñido: azul (las dos banderas), morado, ocre, rojo, verde, naranja y fucsia.
 
+### 4b. Tema «Semaine sainte» y pantalla completa (diciembre 2026)
+
+- **Sin HUD visible:** el nombre, el dock, la barra de progreso y los botones están ocultos. Aparecen al acercar el ratón al borde de arriba o de abajo; con `U` quedan fijos.
+- **Capítulos en 16:9** (`NODE_H` 900) y título 2400x1350: `fitBox` ya no reserva márgenes, así que cada capítulo, la portada y el «Merci» llenan la pantalla. El paso 0 encuadra la portada; `O` sigue mostrando la vista general.
+- **La portada y el cierre son una alfombra de aserrín** dibujada en SVG (`carpetSVG`), con un mandala que gira en su propia capa.
+- **Las líneas punteadas se sustituyen por una alfombra procesional:** un lazo cerrado que pasa por todos los capítulos.
+- **Fondo:**
+  - aurora morada, rayos de luz y brasas de incienso en un canvas; las brasas solo se ven en la portada, el cierre y la vista general;
+  - los capítulos inactivos se oscurecen con `filter: brightness`, para que la alfombra no se vea a través de ellos.
+- **Paleta:** oro, morado nazareno, carmesí, naranja aserrín, verde palma, lila, fucsia e índigo. Los mapas y las ilustraciones usan el mismo fondo morado.
+
 ## 5. Cómo se desplegaba el parcours
 
 Comprobado con la CLI de Netlify (`netlify api listSites` y `listSiteDeploys`):

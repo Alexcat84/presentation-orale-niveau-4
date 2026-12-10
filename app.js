@@ -1,7 +1,8 @@
 (() => {
   "use strict";
   const D = window.PRESENTATION;
-  const NODE_W = 1600, NODE_H = 1000;
+  const NODE_W = 1600, NODE_H = 900;      // 16:9: a chapter fills the screen
+  const TITLE_W = 2400, TITLE_H = 1350;   // 16:9: the title carpet fills the screen
   const $ = (s, el = document) => el.querySelector(s);
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -37,7 +38,7 @@
   const N = D.nodes.length;
   (() => {
     const RX0 = 3500, RY0 = 2450, ANG0 = -145;
-    const GAPX = 170, ABOVE = 330, TITLE_W = 2600, TITLE_H = 1400;
+    const GAPX = 260, ABOVE = 360;
     const place = (k) => D.nodes.map((_, i) => {
       const a = (ANG0 + i * (360 / N)) * Math.PI / 180;
       return { x: Math.round(RX0 * k * Math.cos(a)), y: Math.round(RY0 * k * Math.sin(a)) };
@@ -59,10 +60,55 @@
   })();
 
   /* ---------------- Build title card ---------------- */
+  /* the title card is drawn as a Holy Week sawdust carpet (alfombra) */
+  const GOLD = "#e9b949", VIOLET = "#5a1f8e", CRIMSON = "#b3122e", INCENSE = "#f6efe2", PALM = "#5fb46f", LILAC = "#c99bff";
+  function rosette(cx, cy, r) {
+    let o = "";
+    for (let k = 0; k < 8; k++) o += `<ellipse cx="${cx}" cy="${cy - r * 0.55}" rx="${r * 0.22}" ry="${r * 0.5}" fill="${k % 2 ? CRIMSON : GOLD}" transform="rotate(${k * 45} ${cx} ${cy})"/>`;
+    return o + `<circle cx="${cx}" cy="${cy}" r="${r * 0.27}" fill="${PALM}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.11}" fill="${INCENSE}"/>`;
+  }
+  function crossMark(cx, cy, k = 1) {
+    return `<rect x="${cx - 13 * k}" y="${cy - 66 * k}" width="${26 * k}" height="${132 * k}" rx="${4 * k}" fill="${GOLD}"/>` +
+           `<rect x="${cx - 44 * k}" y="${cy - 36 * k}" width="${88 * k}" height="${26 * k}" rx="${4 * k}" fill="${GOLD}"/>`;
+  }
+  function carpetSVG(W, H) {
+    const band = (i, w, c, extra = "") => `<rect x="${i}" y="${i}" width="${W - 2 * i}" height="${H - 2 * i}" rx="${Math.max(10, 40 - i / 4)}" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+    let o = `<svg class="carpet" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+      <radialGradient id="cfield" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#2e1150"/><stop offset=".65" stop-color="#1b0a2e"/><stop offset="1" stop-color="#12061f"/></radialGradient>
+      <radialGradient id="cvig" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0c0616" stop-opacity=".55"/><stop offset="1" stop-color="#0c0616" stop-opacity="0"/></radialGradient>
+      <pattern id="cgrain" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.6" fill="#fff" opacity=".07"/><circle cx="13" cy="12" r="1.2" fill="#fff" opacity=".05"/><circle cx="9" cy="16" r="1.1" fill="#000" opacity=".25"/></pattern>
+      </defs>
+      <rect width="${W}" height="${H}" rx="40" fill="url(#cfield)"/>`;
+    o += band(46, 60, GOLD);
+    const step = 110, e = 46;
+    for (let x = e + 70; x <= W - e - 70; x += step) {
+      for (const y of [e, H - e]) o += `<polygon points="${x},${y - 21} ${x + 21},${y} ${x},${y + 21} ${x - 21},${y}" fill="${VIOLET}"/><circle cx="${x + step / 2}" cy="${y}" r="7" fill="${CRIMSON}"/>`;
+    }
+    for (let y = e + 70; y <= H - e - 70; y += step) {
+      for (const x of [e, W - e]) o += `<polygon points="${x},${y - 21} ${x + 21},${y} ${x},${y + 21} ${x - 21},${y}" fill="${VIOLET}"/><circle cx="${x}" cy="${y + step / 2}" r="7" fill="${CRIMSON}"/>`;
+    }
+    o += band(98, 16, CRIMSON) + band(128, 18, INCENSE, 'stroke-dasharray="0 44" stroke-linecap="round" opacity=".85"') + band(158, 4, GOLD, 'opacity=".7"');
+    for (const [x, y] of [[245, 245], [W - 245, 245], [245, H - 245], [W - 245, H - 245]]) o += rosette(x, y, 72);
+    o += crossMark(245, H / 2) + crossMark(W - 245, H / 2);
+    o += `<rect x="160" y="160" width="${W - 320}" height="${H - 320}" rx="16" fill="url(#cgrain)"/>`;
+    o += `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${W * 0.36}" ry="${H * 0.36}" fill="url(#cvig)"/>`;
+    return o + "</svg>";
+  }
+  function mandalaSVG() {
+    let o = `<svg viewBox="-500 -500 1000 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+    o += `<circle r="485" fill="none" stroke="${GOLD}" stroke-width="10"/><circle r="455" fill="none" stroke="${GOLD}" stroke-width="3"/>`;
+    for (let k = 0; k < 24; k++) o += `<ellipse cx="0" cy="-370" rx="30" ry="72" fill="${k % 2 ? GOLD : CRIMSON}" transform="rotate(${k * 15})"/>`;
+    for (let k = 0; k < 36; k++) o += `<circle cx="0" cy="-270" r="9" fill="${INCENSE}" transform="rotate(${k * 10})"/>`;
+    for (let k = 0; k < 16; k++) o += `<ellipse cx="0" cy="-170" rx="34" ry="78" fill="${k % 2 ? LILAC : VIOLET}" transform="rotate(${k * 22.5})"/>`;
+    o += `<circle r="70" fill="${PALM}"/><circle r="28" fill="${INCENSE}"/>`;
+    return o + "</svg>";
+  }
+
   const title = h("div", "title-card");
+  title.style.width = TITLE_W + "px"; title.style.height = TITLE_H + "px";
   const route = D.route || [];
   const close = D.closing || {};
-  title.innerHTML = `
+  title.innerHTML = carpetSVG(TITLE_W, TITLE_H) + `<div class="mandala">${mandalaSVG()}</div>` + `
     <div class="face intro">
       <div class="eyebrow">${rich(D.eyebrow)}</div>
       <h1>${(D.titleLines || [D.title]).map(rich).join("<br>")}</h1>
@@ -183,21 +229,23 @@
     return el;
   });
 
-  /* ---------------- Connections (SVG, world units) ---------------- */
+  /* ---------------- Procession carpet (SVG, world units) ---------------- */
+  // A sawdust carpet loops through every chapter around the title "plaza",
+  // like the route of a procession. It replaces the old dotted lines.
   (() => {
-    const pts = [{ x: 0, y: 0 }, ...D.nodes.map((n) => ({ x: n.x, y: n.y }))];
-    let defs = "<defs>";
-    let paths = "";
-    D.nodes.forEach((n) => { paths += `<path class="spoke" d="M0 0 L${n.x} ${n.y}"/>`; });
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const pts = D.nodes.map((n) => ({ x: n.x, y: n.y })), M = pts.length;
+    let defs = "<defs>", full = "", tiles = "";
+    for (let i = 0; i < M; i++) {
+      const p0 = pts[(i - 1 + M) % M], p1 = pts[i], p2 = pts[(i + 1) % M], p3 = pts[(i + 2) % M];
       const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
       const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
-      const from = i === 0 ? "#ffd166" : D.nodes[i - 1].color, to = D.nodes[i].color;
-      defs += `<linearGradient id="g${i}" gradientUnits="userSpaceOnUse" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient>`;
-      paths += `<path class="trail" data-seg="${i}" stroke="url(#g${i})" d="M${p1.x} ${p1.y} C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${p2.x} ${p2.y}"/>`;
+      const seg = `C${c1.x.toFixed(0)} ${c1.y.toFixed(0)} ${c2.x.toFixed(0)} ${c2.y.toFixed(0)} ${p2.x} ${p2.y}`;
+      full += (i === 0 ? `M${p1.x} ${p1.y} ` : "") + seg + " ";
+      defs += `<linearGradient id="g${i}" gradientUnits="userSpaceOnUse" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"><stop offset="0" stop-color="${D.nodes[i].color}"/><stop offset="1" stop-color="${D.nodes[(i + 1) % M].color}"/></linearGradient>`;
+      tiles += `<path class="c-tiles" stroke="url(#g${i})" d="M${p1.x} ${p1.y} ${seg}"/>`;
     }
-    svg.innerHTML = defs + "</defs>" + paths;
+    const layer = (cls) => `<path class="${cls}" d="${full}Z"/>`;
+    svg.innerHTML = defs + "</defs>" + layer("c-edge") + layer("c-base") + layer("c-line") + layer("c-field") + tiles + layer("c-dots");
   })();
 
   /* ---------------- Steps ---------------- */
@@ -218,18 +266,14 @@
   const cam = { x: 0, y: 0, s: 0.2 };
   let anim = null;
   const vw = () => window.innerWidth, vh = () => window.innerHeight;
-  const TOP = 40, BOTTOM = 78;
 
   function apply() {
     world.style.transform = `translate(${vw() / 2 - cam.x * cam.s}px, ${vh() / 2 - cam.y * cam.s}px) scale(${cam.s})`;
   }
-  function fitBox(cx, cy, w, hgt) {
-    const aw = vw() - 32, ah = vh() - TOP - BOTTOM;
-    const s = Math.min(aw / w, ah / hgt);
-    const screenCy = TOP + ah / 2;
-    return { x: cx, y: cy + (vh() / 2 - screenCy) / s, s };
-  }
-  function nodeView(i) { const n = D.nodes[i]; return fitBox(n.x, n.y + 30, NODE_W + 80, NODE_H + 160); }
+  // no HUD on screen: chapters and the title carpet use the whole screen
+  function fitBox(cx, cy, w, hgt) { return { x: cx, y: cy, s: Math.min(vw() / w, vh() / hgt) }; }
+  function nodeView(i) { const n = D.nodes[i]; return fitBox(n.x, n.y, NODE_W + 28, NODE_H + 28); }
+  function titleView() { return fitBox(0, 0, TITLE_W + 16, TITLE_H + 16); }
   function overviewView() {
     const xs = D.nodes.map((n) => n.x), ys = D.nodes.map((n) => n.y);
     const minX = Math.min(...xs) - NODE_W / 2 - 150, maxX = Math.max(...xs) + NODE_W / 2 + 150;
@@ -292,6 +336,7 @@
     pages.forEach((pg) => pg.classList.remove("show", "top", "under", "flip-out", "flip-in"));
     pageOf[i] = to;
     setDots(i, to);
+    nodeEls[i].classList.toggle("on-cover", to === 0);
     if (!animate || from === to) { pages[to].classList.add("show"); return; }
     const fwd = to > from;
     const moving = fwd ? pages[from] : pages[to];
@@ -359,7 +404,6 @@
     nodeEls.forEach((el, i) => el.classList.toggle("active", s.kind === "node" && s.n === i && !peek));
     $(".title-card .intro").classList.toggle("hidden", cur >= END);
     $(".title-card .outro").classList.toggle("hidden", cur < END);
-    svg.querySelectorAll(".trail").forEach((p) => p.classList.toggle("flow", s.kind === "node" && +p.dataset.seg === s.n));
     $("#brand-text").innerHTML = s.kind === "node" ? rich(`${D.author} · ${s.n + 1}. ${D.nodes[s.n].title}`) : rich(`${D.author} · ${D.title}`);
     // notes
     $("#notes-title").textContent = st.title;
@@ -370,9 +414,8 @@
     broadcast();
   }
 
-  // the closing ("Merci") is read on the title card: zoom on it
-  function endView() { return fitBox(0, 0, 2900, 1650); }
-  function viewFor(s) { return s.kind === "node" ? nodeView(s.n) : s.kind === "end" ? endView() : overviewView(); }
+  // the opening and the closing ("Merci") are read on the title carpet: full screen
+  function viewFor(s) { return s.kind === "node" ? nodeView(s.n) : titleView(); }
 
   function go(target, opts = {}) {
     target = Math.max(0, Math.min(steps.length - 1, target));
@@ -418,7 +461,6 @@
   function prevNode() { const k = [...stops].reverse().find((x) => x < cur); go(k == null ? 0 : k); }
   function refocus() { peek = false; freeMoved = false; updateChrome(); fly(viewFor(steps[cur])); }
   function togglePeek() {
-    if (steps[cur].kind !== "node") return refocus();
     peek = !peek; freeMoved = false; updateChrome();
     if (peek) { stopVideos(); fly(overviewView()); } else fly(viewFor(steps[cur]));
   }
@@ -445,6 +487,7 @@
       k: toggleVideo, K: toggleVideo, Enter: toggleVideo,
       "?": toggleHelp, h: toggleHelp,
       p: openPresenter, P: openPresenter,
+      u: toggleUI, U: toggleUI,
       Home: () => go(0), End: () => go(END),
     };
     if (map[k]) { e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); map[k](); return; }
@@ -538,6 +581,20 @@
   function toggleNotes() { const n = $("#notes"); n.classList.toggle("open"); n.setAttribute("aria-hidden", !n.classList.contains("open")); }
   function toggleFS() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); }
   function toggleHelp() { const hp = $("#help"); hp.hidden = !hp.hidden; }
+  function toggleUI() { document.body.classList.toggle("ui-pin"); }
+  // the HUD stays hidden; it shows while the mouse is near the top or bottom edge
+  const uiTimers = {};
+  function uiZone(cls, on) {
+    clearTimeout(uiTimers[cls]);
+    if (on) document.body.classList.add(cls);
+    else if (document.body.classList.contains(cls)) uiTimers[cls] = setTimeout(() => document.body.classList.remove(cls), 1200);
+  }
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    uiZone("ui-top", e.clientY < 70);
+    uiZone("ui-bottom", e.clientY > vh() - 70);
+  });
+  document.documentElement.addEventListener("pointerleave", () => { uiZone("ui-top", false); uiZone("ui-bottom", false); });
   document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", (e) => {
     e.stopPropagation();
     ({ overview: togglePeek, notes: toggleNotes, fullscreen: toggleFS, help: toggleHelp, presenter: openPresenter })[b.dataset.act]();
@@ -555,11 +612,57 @@
   const warmUp = () => { if (warm >= N) return; hydrate(warm++); setTimeout(warmUp, 1500); };
   window.addEventListener("load", () => setTimeout(warmUp, 4000));
 
+  /* ---------------- Incense embers (title, closing and overview only) ---------------- */
+  (() => {
+    const cv = $("#embers");
+    if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = cv.getContext("2d");
+    const COLORS = ["255,214,130", "255,236,190", "255,170,120", "214,180,255"];
+    let w = 0, hh = 0, dpr = 1, last = 0, cleared = false;
+    const P = [];
+    const spawn = (p, anywhere) => {
+      p.x = Math.random() * w; p.y = anywhere ? Math.random() * hh : hh + 20;
+      p.r = 0.8 + Math.random() * 2.4; p.vy = 12 + Math.random() * 30; p.sw = 10 + Math.random() * 30;
+      p.ph = Math.random() * 6.28; p.c = COLORS[(Math.random() * COLORS.length) | 0]; p.tw = 1 + Math.random() * 2;
+      return p;
+    };
+    const resize = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1); w = innerWidth; hh = innerHeight;
+      cv.width = w * dpr; cv.height = hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize(); window.addEventListener("resize", resize);
+    for (let k = 0; k < 70; k++) P.push(spawn({}, true));
+    const frame = (now) => {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+      if (document.hidden || !document.body.classList.contains("overview")) {
+        if (!cleared) { ctx.clearRect(0, 0, w, hh); cleared = true; }
+        return;
+      }
+      cleared = false;
+      ctx.clearRect(0, 0, w, hh);
+      ctx.globalCompositeOperation = "lighter";
+      for (const p of P) {
+        p.y -= p.vy * dt; p.ph += dt;
+        if (p.y < -20) spawn(p, false);
+        const x = p.x + Math.sin(p.ph * 0.7) * p.sw;
+        const a = (0.35 + 0.35 * Math.sin(p.ph * p.tw)) * Math.min(1, p.y / (hh * 0.25));
+        ctx.fillStyle = `rgba(${p.c},${(a * 0.18).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, p.y, p.r * 4, 0, 6.283); ctx.fill();
+        ctx.fillStyle = `rgba(${p.c},${a.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      ctx.globalCompositeOperation = "source-over";
+    };
+    requestAnimationFrame(frame);
+  })();
+
   /* ---------------- Start ---------------- */
+  // opening: the whole procession, then a slow zoom into the title carpet (full screen)
   const ov = overviewView();
-  cam.x = ov.x; cam.y = ov.y; cam.s = ov.s * 0.55; apply();
+  cam.x = ov.x; cam.y = ov.y; cam.s = ov.s; apply();
   updateChrome();
-  requestAnimationFrame(() => fly(ov, { dur: 1800 }));
+  setTimeout(() => { if (cur === 0 && !peek && !freeMoved) fly(titleView(), { dur: 2600 }); }, 700);
   // warm up the first chapter
   hydrate(0);
 })();

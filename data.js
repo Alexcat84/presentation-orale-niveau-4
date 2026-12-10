@@ -39,7 +39,7 @@ window.PRESENTATION = {
       kicker: "🇭🇳 Honduras",
       title: "Nos deux pays",
       mark: "H + S",
-      color: "#2f8fff",
+      color: "#e9b949",
       speaker: "Eugenia",
       chips: ["Deux pays voisins", "Amérique centrale", "Une tradition commune"],
       script:
@@ -54,7 +54,7 @@ window.PRESENTATION = {
       kicker: "🇸🇻 Salvador",
       title: "L’origine de la tradition",
       mark: "1963",
-      color: "#8e4dff",
+      color: "#a25ae6",
       speaker: "Alexis",
       chips: ["Époque coloniale", "Jésus-Christ", "Comayagua, 1963"],
       script:
@@ -68,7 +68,7 @@ window.PRESENTATION = {
       emoji: "📅",
       kicker: "🇭🇳 Honduras",
       title: "Quand et où ?",
-      color: "#e8a317",
+      color: "#e05263",
       speaker: "Eugenia",
       chips: ["Mars ou avril", "Vendredi saint", "Comayagua", "Sonsonate"],
       script:
@@ -84,7 +84,7 @@ window.PRESENTATION = {
       emoji: "🎨",
       kicker: "🇭🇳 Honduras",
       title: "Comment fabrique-t-on les tapis ?",
-      color: "#e63946",
+      color: "#f2922b",
       speaker: "Eugenia",
       chips: ["Sciure de bois", "Pochoirs", "Couleurs"],
       script:
@@ -104,7 +104,7 @@ window.PRESENTATION = {
       emoji: "🕯️",
       kicker: "🇸🇻 Salvador",
       title: "Les activités et les participants",
-      color: "#2a9d5c",
+      color: "#5fb46f",
       speaker: "Alexis",
       chips: ["Dimanche des Rameaux", "Vendredi saint", "Familles", "Bénévoles"],
       script:
@@ -126,7 +126,7 @@ window.PRESENTATION = {
       emoji: "🍞",
       kicker: "🇭🇳 Honduras",
       title: "Les repas traditionnels",
-      color: "#f4a261",
+      color: "#c99bff",
       speaker: "Eugenia",
       chips: ["Pas de viande", "Poisson « forrado »", "Pas d’alcool", "Torrejas"],
       script:
@@ -142,7 +142,7 @@ window.PRESENTATION = {
       emoji: "💜",
       kicker: "🇸🇻 Salvador",
       title: "Le sens et les valeurs",
-      color: "#b5179e",
+      color: "#d94fa6",
       speaker: "Alexis",
       chips: ["Foi", "Solidarité", "Créativité", "Transmission"],
       script:
@@ -158,7 +158,7 @@ window.PRESENTATION = {
       emoji: "📚",
       kicker: "Références",
       title: "Sources et photos à consulter",
-      color: "#5b7fb8",
+      color: "#9a93d9",
       chips: ["El Heraldo", "La Prensa", "Ministerio de Cultura"],
       script: "",
       pages: [

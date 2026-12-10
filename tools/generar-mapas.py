@@ -49,7 +49,7 @@ def city(lon, lat, name, col, dx, dy, anchor):
             f'<text x="{x+dx:.0f}" y="{y+dy:.0f}" font-family="{FONT}" font-size="50" font-weight="800" fill="#fff" text-anchor="{anchor}" stroke="#0d0a24" stroke-width="10" paint-order="stroke">{name}</text>')
 def svg(with_cities):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
-         '<defs><radialGradient id="sea" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1b2a5c"/><stop offset="1" stop-color="#0c0a22"/></radialGradient>',
+         '<defs><radialGradient id="sea" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#2a1650"/><stop offset="1" stop-color="#0d0618"/></radialGradient>',
          '<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter></defs>',
          f'<rect width="{W}" height="{H}" fill="url(#sea)"/>']
     for a, d in others: o.append(f'<path d="{d}" fill="#2c2752" stroke="#4a437d" stroke-width="2" stroke-linejoin="round"/>')

@@ -30,8 +30,8 @@ def frame(body, defs=""):
             if (i // 60 + j // 60) % 2 == 0:
                 dots.append(f'<circle cx="{i+30}" cy="{j+30}" r="3"/>')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">'
-            '<defs><radialGradient id="sea" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1b2a5c"/>'
-            '<stop offset="1" stop-color="#0c0a22"/></radialGradient>'
+            '<defs><radialGradient id="sea" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#2a1650"/>'
+            '<stop offset="1" stop-color="#0d0618"/></radialGradient>'
             '<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>'
             f'{defs}</defs><rect width="1920" height="1080" fill="url(#sea)"/>'
             f'<g fill="#fff" opacity=".045">{"".join(dots)}</g>{body}</svg>')
