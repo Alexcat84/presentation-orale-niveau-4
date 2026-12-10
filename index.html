@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux pays, une tradition : les tapis de la Semaine sainte</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="aurora"><i></i><i></i><i></i></div>
+
+  <div id="viewport">
+    <div id="world">
+      <svg id="links" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <header id="brand"><span class="dot"></span><span id="brand-text"></span></header>
+
+  <nav id="dock" aria-label="Chapitres"></nav>
+  <div id="progress"><div id="progress-bar"></div></div>
+
+  <div id="tools">
+    <button data-act="overview" title="Vue d'ensemble (O)">◎</button>
+    <button data-act="notes" title="Notes (N)">✎</button>
+    <button data-act="presenter" title="Mode présentateur (P)">🖥</button>
+    <button data-act="fullscreen" title="Plein écran (F)">⛶</button>
+    <button data-act="help" title="Aide (?)">?</button>
+  </div>
+
+  <aside id="notes" aria-hidden="true">
+    <div class="notes-head"><span id="notes-title"></span><button data-act="notes">✕</button></div>
+    <div id="notes-speaker"></div>
+    <p id="notes-body"></p>
+    <div id="notes-page"></div>
+    <div id="notes-links"></div>
+  </aside>
+
+  <div id="help" hidden>
+    <div class="help-card">
+      <h3>Navigation</h3>
+      <ul>
+        <li><kbd>→</kbd> <kbd>Espace</kbd> <kbd>PgDn</kbd> page suivante / nœud suivant</li>
+        <li><kbd>←</kbd> <kbd>PgUp</kbd> page précédente</li>
+        <li><kbd>↑</kbd> <kbd>↓</kbd> nœud précédent / suivant</li>
+        <li><kbd>K</kbd> ou <kbd>Entrée</kbd> lecture / pause vidéo</li>
+        <li><kbd>1</kbd> à <kbd class="kmax">8</kbd> aller à un chapitre</li>
+        <li><kbd>O</kbd> / <kbd>Échap</kbd> vue d'ensemble</li>
+        <li><kbd>N</kbd> notes (guion et qui parle) · <kbd>P</kbd> mode présentateur (2e fenêtre) · <kbd>F</kbd> plein écran</li>
+        <li>Souris : glisser pour se déplacer, molette pour zoomer, clic sur un nœud pour y voler</li>
+      </ul>
+      <button data-act="help">Compris</button>
+    </div>
+  </div>
+
+  <script src="media/disponibles.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Archivos crudos del celular: no se suben (ver MEDIOS.md)
+media-crudos/
+# Netlify CLI local
+.netlify/
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

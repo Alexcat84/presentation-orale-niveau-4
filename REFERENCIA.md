@@ -1,0 +1,74 @@
+# REFERENCIA: motor de "Je me présente" (parcours)
+
+Sitio de referencia: https://luxury-hamster-b4c19a.netlify.app/
+No se modificó nada del proyecto ni del sitio del parcours.
+
+## 1. Dónde está la fuente
+
+- **Disco local:** no se encontró. Se buscó cualquier `data.js` con "Je me présente" o "trepi", y cualquier `data.js`, `presenter.html` o carpeta `.netlify`, en Documents, OneDrive/Documents, Desktop, OneDrive/Desktop y Downloads (hasta 6 niveles).
+- **GitHub:** entre los repos públicos de Alexcat84 no hay ninguno del parcours (circuit-engine, Blue-bin, final-lessons-learned-presentation, crypto-currency-impacts, smart-agriculture-technology, McKinsey-7S-Presentation, Risk-101-Presentation). Los repos privados no se pudieron listar porque `gh` no tenía sesión iniciada.
+- **Copia usada:** se descargaron del sitio publicado `index.html`, `styles.css`, `data.js`, `app.js` y `presenter.html` (son públicos). Los medios no se copiaron.
+  Netlify inyecta en el HTML servido un comentario y un `<script>` de "hud" (`/.netlify/scripts/hud`, site-id `e68453a1-daef-4713-a0bd-2c04bd9a1143`). No forman parte de la fuente y se quitaron.
+
+## 2. Estructura del motor
+
+Sitio estático sin build:
+
+| Archivo | Papel |
+|---|---|
+| `index.html` | Esqueleto: `#aurora` (fondo), `#viewport > #world` (canvas con transformaciones), `#links` (SVG de conexiones), HUD (`#brand`, `#dock`, `#progress`, `#tools`), panel de notas `#notes`, ayuda `#help`. Carga `data.js` y luego `app.js`. |
+| `styles.css` | Estilo: aurora teñida por `--accent`, Fraunces (títulos) + Outfit (interfaz), nodo = libro de 1600×1000 con páginas que giran (`flipOut`/`flipIn`), portada con polaroids, página de texto, HUD. |
+| `data.js` | Todo el contenido en `window.PRESENTATION`: `title`, `author`, `subtitle`, `nodes[]` (id, emoji, kicker, title, subtitle, color, chips, script, pages[]), `closing.big`. |
+| `app.js` | Motor (ver abajo). |
+| `presenter.html` | Ventana de presentador: recibe el estado por `BroadcastChannel` y envía comandos (siguiente, anterior, vídeo, vista). Reloj y barra de progreso. |
+| `media/` | Fotos JPG, vídeos MP4 y pósters `*-poster.jpg`. |
+
+`app.js`, por bloques:
+1. **Layout:** nodos en elipse alrededor de la tarjeta de título (`RX = 3500`, `RY = 2450`, ángulo inicial −145°, paso 360/N).
+2. **Tarjeta de título:** cara `intro` y cara `outro` (se muestra en el paso final).
+3. **Nodos:** portada (kicker, emoji, título, subtítulo, chips y 3 polaroids sacadas de las fotos o pósters) y páginas `image`, `video` y `text`.
+4. **Conexiones:** radios punteados desde el centro y un "trail" curvo con degradado entre nodos.
+5. **Pasos:** `overview`, todas las páginas de cada nodo y `end`.
+6. **Cámara:** `fitBox`, `nodeView` y `overviewView`; `fly()` con easing y un "dip" (alejarse y acercarse) según la distancia.
+7. **Carga diferida:** `hydrate(i)` pone `src` a las imágenes y vídeos del nodo i (y del siguiente) solo al entrar. Los vídeos usan `preload="none"` y póster.
+8. **Libro:** `showPage()` con animación de página y puntos de progreso. El vídeo se reproduce al entrar en su página.
+9. **Dock, progreso, notas y teclado:** → Espacio PgDn, ← PgUp, ↑ ↓, O/Échap, N, F, K/Entrée, ?, P, Inicio/Fin, 1 a 9.
+10. **Ratón y táctil:** arrastrar, rueda para zoom, clic en un nodo, deslizar para pasar página.
+11. **Presentador:** `BroadcastChannel`, `presenter.html` en una ventana nueva.
+
+## 3. Textos y valores fijos en `app.js` (original)
+
+| Qué | Dónde (original) | Valor fijo | En el proyecto nuevo |
+|---|---|---|---|
+| Eyebrow de la portada | tarjeta de título | `Thème de la semaine` | `data.js: eyebrow` |
+| Ruta de la portada | tarjeta de título | `🇸🇻 Salvador → Canada 🇨🇦` + barra azul-blanco-rojo | `data.js: route` = `["🇭🇳 Honduras", "+", "Salvador 🇸🇻"]` (el "+" va en un círculo) |
+| Canal del presentador | `new BroadcastChannel(...)` en `app.js` y en `presenter.html` | `presentation-alexis` | `data.js: channel` = `presentation-tapis-semaine-sainte` (presenter.html también lee `data.js`) |
+| Ayuda de teclado | `index.html` | `1`–`6` (app.js la corregía con N) | `1 à 8`, y app.js la rellena con el número real de nodos |
+| Radio de la elipse | `RX = 3500, RY = 2450` fijos | pensado para 6 nodos | se calcula la escala mínima en la que ningún nodo (con su etiqueta) choca con otro ni con la tarjeta central, +5 % de margen |
+| Guion de la vista general | `updateChrome()` | "Bonjour ! Aujourd'hui je vais me présenter en N chapitres…" | `data.js: intro.script` + `intro.speaker` |
+| Guion final | `updateChrome()` | "Merci beaucoup de votre attention !" | `data.js: closing.script` + `closing.speaker` |
+| Texto de página en notas | `updateChrome()` y `broadcast()` | `Page X / N — légende`, `— fin —` (guion largo) | `Page X / N : légende`, `Fin` |
+| Título de la pestaña | `index.html` | `Je me présente — Alexis` | `Deux pays, une tradition : les tapis de la Semaine sainte` |
+| Fuentes | `index.html` | Google Fonts en línea | copias locales en `fonts/` (OFL), para funcionar sin internet |
+| Botones del dock | `buildDock()` | Accueil, nodos, Merci | se construyen desde la lista de pasos (incluye el nodo de fuentes después de Merci) |
+
+## 4. Cambios al motor en el proyecto nuevo
+
+- `speaker` opcional por nodo (y en `intro` y `closing`): "Eugenia", "Alexis" o "Ensemble". Se ve en las notas (N) y en el modo presentador (P). El presentador también avisa del relevo ("Ensuite, relais : Alexis") cuando el siguiente paso lo dice otra persona.
+- `points`: viñetas de la portada del capítulo (los textos de cada diapositiva). `mark`: texto grande junto al emoji ("H + S", "1963").
+- `appendix: true`: el nodo va después del "Merci" (diapositiva 10, fuentes). ↑ ↓ y el dock siguen el orden real.
+- Página `list`: lista con enlaces que se pueden pulsar (fuentes y créditos).
+- Placeholders: si un archivo no está en `media/disponibles.js`, la página muestra un placeholder con el color del capítulo, un patrón de alfombra, un icono, el texto de la foto que falta y el nombre de archivo esperado. Así no hay peticiones 404 ni errores en la consola.
+- Banderas: Windows no dibuja los emojis de bandera. El motor cambia 🇭🇳 y 🇸🇻 por `media/flags/hn.svg` y `sv.svg`.
+- `links` por nodo: enlaces de YouTube que se ven solo en las notas y en el presentador. Nunca se descargan.
+- Paso final: la cámara se acerca a la tarjeta central para que se lea el cierre (antes volvía a la vista general).
+- Sin internet: `sw.js` (service worker) guarda en caché páginas, fuentes y todos los medios. Además, después de cargar, el motor precarga los capítulos uno por uno.
+- Los vídeos se reproducen sin sonido (`muted`), porque se procesan sin audio.
+- Colores por capítulo inspirados en el aserrín teñido: azul (las dos banderas), morado, ocre, rojo, verde, naranja y fucsia.
+
+## 5. Cómo se desplegaba el parcours
+
+**Pendiente de verificar con sesión:** la CLI de Netlify y `gh` no tenían sesión iniciada. Lo que se sabe:
+- Nombre aleatorio `luxury-hamster-b4c19a` en cuenta gratuita (site-id `e68453a1-…`).
+- Alexis confirma que la fuente está en su repo de GitHub. No aparece entre los repos públicos, así que es privado.
+- Falta confirmar si el sitio está enlazado al repo con despliegue continuo (build settings del sitio en Netlify) o si se sube a mano. Se comprobará con `netlify api getSite` y `gh repo list`.
