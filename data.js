@@ -58,7 +58,7 @@ window.PRESENTATION = {
       speaker: "Alexis",
       chips: ["Époque coloniale", "Jésus-Christ", "Comayagua, 1963"],
       script:
-        "Cette tradition est liée à la religion catholique. Les tapis servent à honorer Jésus-Christ. Faire des tapis pour les processions, c’est une coutume ancienne : elle date de l’époque coloniale. Mais à Comayagua, la tradition est plus récente. Le 13 mars 1963, Miriam Mejía de Zapata, une femme d’origine salvadorienne, a réalisé un tapis devant la cathédrale de Comayagua. C’était un agneau, pour célébrer la nomination du nouvel évêque. Ensuite, sa famille a transmis la tradition. Cette histoire montre le lien entre nos deux pays.",
+        "Cette tradition est liée à la religion catholique. Les tapis servent à honorer Jésus-Christ. Faire des tapis pour les processions, c’est une coutume ancienne : elle date de l’époque coloniale. Mais à Comayagua, la tradition est plus récente. Le 13 mars 1963, Miriam Mejía de Zapata, une femme d’origine salvadorienne, a réalisé un tapis devant la cathédrale de Comayagua. C’était un agneau, pour célébrer la nomination de l’évêque Bernardino Mazzarella. Ensuite, sa famille a transmis la tradition. Cette histoire montre le lien entre nos deux pays.",
       pages: [
         { type: "image", src: "media/comayagua-cathedrale.webp", caption: "La cathédrale de Comayagua", placeholder: "La cathédrale de Comayagua" }
       ]
