@@ -68,7 +68,16 @@ Sitio estático sin build:
 
 ## 5. Cómo se desplegaba el parcours
 
-**Pendiente de verificar con sesión:** la CLI de Netlify y `gh` no tenían sesión iniciada. Lo que se sabe:
-- Nombre aleatorio `luxury-hamster-b4c19a` en cuenta gratuita (site-id `e68453a1-…`).
-- Alexis confirma que la fuente está en su repo de GitHub. No aparece entre los repos públicos, así que es privado.
-- Falta confirmar si el sitio está enlazado al repo con despliegue continuo (build settings del sitio en Netlify) o si se sube a mano. Se comprobará con `netlify api getSite` y `gh repo list`.
+Comprobado con la CLI de Netlify (`netlify api listSites` y `listSiteDeploys`):
+- `luxury-hamster-b4c19a` está en el equipo **alexcat84** (Symphony, plan Free) y **no tiene repo enlazado** (sin `repo_url` ni build command).
+- Su único despliegue (2026-11-06, producción) tiene `deploy_source: drop` y `manual_deploy: true`: **se subió arrastrando la carpeta a Netlify Drop**.
+- Las otras presentaciones del equipo (final-lessons-learned, crypto-currency-impacts, smart-agriculture-technology, mckinsey-7s-presentation, risk-101-presentation) sí despliegan desde GitHub con build de React. Este motor no necesita build.
+- Alexis indica que la fuente también está en su GitHub. No aparece entre los repos públicos de Alexcat84, así que, si está, es privado.
+
+## 6. Cómo se despliega este proyecto
+
+Mismo método que el parcours (subida manual, sin despliegue continuo):
+- Código: https://github.com/Alexcat84/presentation-orale-niveau-4 (rama `main`).
+- Sitio: `tapis-semaine-sainte` en el equipo alexcat84, https://tapis-semaine-sainte.netlify.app (Project ID `89f196c9-6aa1-48de-998b-0cfb1ea173a3`).
+- `python tools/desplegar.py "mensaje"` exporta del último commit solo los archivos de la web (`index.html`, `presenter.html`, `styles.css`, `data.js`, `app.js`, `sw.js`, `fonts/`, `media/`) y ejecuta `netlify deploy --prod`. Nunca sube `media-crudos/`.
+- Si en algún momento preferís despliegue continuo desde GitHub, se puede enlazar el repo en Netlify ("Link repository", sin build command, publish directory `.`). Entonces cada push a `main` publica.
