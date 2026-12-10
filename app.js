@@ -23,6 +23,8 @@
   /* ---------------- Media availability (media/disponibles.js) ---------------- */
   const READY = Array.isArray(window.MEDIA_READY) ? new Set(window.MEDIA_READY) : null;
   const isReady = (src) => !!src && (!READY || READY.has(src));
+  // optional: true  ->  the page only exists once its photo is in media/ (no placeholder)
+  D.nodes.forEach((n) => { n.pages = (n.pages || []).filter((p) => !p.optional || isReady(p.src)); });
 
   /* ---------------- Speakers ---------------- */
   const SPK = D.speakers || {};
@@ -97,11 +99,15 @@
 
     const photos = n.pages.filter((p) => p.type === "image" && isReady(p.src)).map((p) => p.src);
     const posters = n.pages.filter((p) => p.type === "video" && isReady(p.src) && isReady(p.poster)).map((p) => p.poster);
-    const thumbs = [...photos, ...posters].slice(0, 3);
-    while (thumbs.length && thumbs.length < 3) thumbs.push(thumbs[thumbs.length - 1]);
-    const polas = thumbs.length
-      ? thumbs.map((t) => `<div class="pola"><img src="${esc(t)}" alt="" loading="lazy" decoding="async"></div>`).join("")
-      : [0, 1, 2].map(() => `<div class="pola ph"><span>${n.emoji}</span></div>`).join("");
+    // covers prefer real photos; drawn SVGs (maps, illustrations) only fill the back of the stack
+    const real = [...photos.filter((s) => !/\.svg$/i.test(s)), ...posters].slice(0, 3);
+    const thumbs = [...photos.filter((s) => /\.svg$/i.test(s)).slice(0, 3 - real.length), ...real];
+    // fewer than 3 images: fill the back of the stack with carpet-pattern polas (no repeated photo)
+    const polas = [0, 1, 2].map((k) => {
+      const t = thumbs[k - (3 - thumbs.length)];
+      return t ? `<div class="pola"><img src="${esc(t)}" alt="" loading="lazy" decoding="async"></div>`
+               : `<div class="pola ph"><span>${n.emoji}</span></div>`;
+    }).join("");
 
     el.innerHTML = `
       <div class="halo"></div>

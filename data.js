@@ -106,14 +106,16 @@ window.PRESENTATION = {
       title: "Les activités et les participants",
       color: "#2a9d5c",
       speaker: "Alexis",
-      chips: ["Familles", "Bénévoles", "Processions"],
+      chips: ["Dimanche des Rameaux", "Vendredi saint", "Familles", "Bénévoles"],
       script:
-        "Les familles, les jeunes et les bénévoles participent. Les gens de la communauté fabriquent les tapis dans les rues. Ensuite, les croyants participent aux processions et aux célébrations religieuses. Les visiteurs admirent les tapis. Les tapis sont des décorations temporaires qui demandent beaucoup de travail.",
+        "La Semaine sainte commence avec le dimanche des Rameaux. Ce jour-là, tout le monde sort avec des rameaux. Les familles, les jeunes et les bénévoles participent. Les gens de la communauté fabriquent les tapis dans les rues. Le Vendredi saint, tout le monde participe à la procession. La procession passe sur les tapis. Les visiteurs admirent les tapis. Les tapis sont des décorations temporaires qui demandent beaucoup de travail.",
       links: [
         { text: "YouTube : Miércoles Santo à Sonsonate (2024)", href: "https://www.youtube.com/watch?v=Xa-sT6O0StM" },
         { text: "YouTube : Procession du Santo Entierro à Izalco (Sonsonate)", href: "https://www.youtube.com/watch?v=FknAaZPFKSU" }
       ],
       pages: [
+        { type: "image", src: "media/semaine-sainte-jours.svg", caption: "Le dimanche des Rameaux et le Vendredi saint" },
+        { type: "image", src: "media/rameaux.webp", optional: true, caption: "Le dimanche des Rameaux" },
         { type: "image", src: "media/santa-tecla-tapis.webp", caption: "Un tapis dans une rue du Salvador", placeholder: "Un tapis dans une rue du Salvador" },
         { type: "image", src: "media/comayagua-procession.webp", caption: "La procession à Comayagua", placeholder: "La procession à Comayagua" },
         { type: "image", src: "media/izalco-procession.webp", caption: "La procession à Izalco (Sonsonate)", placeholder: "La procession à Izalco" }
@@ -126,10 +128,12 @@ window.PRESENTATION = {
       title: "Les repas traditionnels",
       color: "#f4a261",
       speaker: "Eugenia",
-      chips: ["Soupe de poisson", "Torrejas", "En famille"],
+      chips: ["Pas de viande", "Poisson « forrado »", "Pas d’alcool", "Torrejas"],
       script:
-        "Pendant la Semaine sainte, certaines familles préparent des plats traditionnels. Par exemple, la soupe de poisson et les torrejas. Les torrejas, c’est un dessert à base de pain. Les recettes peuvent varier selon les familles et les régions. Ce sont des repas partagés en famille.",
+        "Pendant la Semaine sainte, on ne mange pas de viande. C’est une tradition de manger du poisson « forrado » : c’est du poisson sec, enrobé d’œuf et frit. On ne boit pas d’alcool non plus. Les familles préparent aussi d’autres plats traditionnels, par exemple la soupe de poisson et les torrejas. Les torrejas, c’est un dessert à base de pain. Les recettes peuvent varier selon les familles et les régions. Ce sont des repas partagés en famille.",
       pages: [
+        { type: "image", src: "media/semaine-sainte-table.svg", caption: "Pas de viande, pas d’alcool : du poisson" },
+        { type: "image", src: "media/poisson-forrado.webp", optional: true, caption: "Le poisson « forrado »" },
         { type: "image", src: "media/torrejas.webp", caption: "Nos torrejas", placeholder: "Nos torrejas (la photo des torrejas que nous apportons en classe)" }
       ]
     },
@@ -167,7 +171,7 @@ window.PRESENTATION = {
             { text: "El Heraldo : histoire des tapis de Comayagua", href: "https://www.elheraldo.hn/honduras/comayagua-mostrara-hermosas-alfombras-en-semana-santa-CKEH611542" },
             { text: "La Prensa : photos des tapis de Comayagua", href: "https://www.laprensa.hn/fotogalerias/honduras/honduras-coloridas-religiosas-alfombras-embellecen-comayagua-semana-santa-GB25427364" },
             { text: "Ministerio de Cultura : Semaine sainte à Sonsonate", href: "https://www.cultura.gob.sv/semana-santa-del-departamento-de-sonsonate-cumplio-10-anos-como-patrimonio-cultural-religioso-de-el-salvador/" },
-            { text: "Illustrations des tapis : motifs schématiques créés pour cette présentation." }
+            { text: "Illustrations (tapis, Rameaux, Vendredi saint, repas) : créées pour cette présentation." }
           ]
         },
         {

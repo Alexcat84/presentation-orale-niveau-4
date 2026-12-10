@@ -19,6 +19,10 @@ Pipeline (igual que el del parcours):
 |---|---|---|---|---|---|---|
 | 4. Comment fabrique-t-on les tapis ? | Vídeo timelapse de nuestra mini alfombra de aserrín o sal teñida con molde, grabado con el celular (30 a 60 s finales; mejor en horizontal, con el celular fijo arriba) | propio | `media-crudos/tapis-timelapse/` | `tapis-timelapse.mp4` + `tapis-timelapse-poster.jpg` | Vidéo : Eugenia & Alexis | Eugenia (es su nodo; si lo grabáis juntos, quien tenga el vídeo) |
 | 6. Les repas traditionnels | Foto de las torrejas que llevamos a clase | propio | `media-crudos/torrejas/` | `torrejas.webp` | Photo : Eugenia & Alexis | Eugenia (es su nodo) |
+| 5. Les activités (opcional) | Foto del Domingo de Ramos en Honduras o El Salvador: gente con ramos de palma | propio | `media-crudos/rameaux/` | `rameaux.webp` | Photo : Eugenia & Alexis | Alexis (la consigue) |
+| 6. Les repas traditionnels (opcional) | Foto de pescado forrado (pescado seco envuelto en huevo y frito) | propio | `media-crudos/poisson-forrado/` | `poisson-forrado.webp` | Photo : Eugenia & Alexis | Alexis (la consigue) |
+
+Los dos huecos **opcionales** no muestran placeholder: la página solo aparece cuando la foto existe (`optional: true` en `data.js`). Fotos propias o de la familia, no de periódicos ni de redes sociales.
 
 Respaldo por si no hay foto propia de las torrejas: "Torrejas salvadoreñas.jpg" (Bubulina26, CC BY-SA 4.0, Wikimedia Commons), https://commons.wikimedia.org/wiki/File:Torrejas_salvadore%C3%B1as.jpg. No está puesta: decidid vosotros.
 
@@ -28,6 +32,8 @@ Fotos descargadas de Wikimedia Commons, solo con licencia que lo permite (CC0, C
 
 | Nodo | Archivo | Qué es | Autor y licencia | Fuente |
 |---|---|---|---|---|
+| 5. Activités | `semaine-sainte-jours.svg` | Ilustración: Domingo de Ramos y Viernes Santo | Creada para esta presentación | `tools/generar-ilustraciones.py` |
+| 6. Repas | `semaine-sainte-table.svg` | Ilustración: pescado forrado sí, carne no, alcohol no | Creada para esta presentación | `tools/generar-ilustraciones.py` |
 | 1. Nos deux pays | `carte-pays.svg` | Mapa: Honduras y El Salvador en Centroamérica | Creado para esta presentación (datos Natural Earth, dominio público) | `tools/generar-mapas.py` |
 | 2. L'origine | `comayagua-cathedrale.webp` | Catedral de Comayagua | Einkimadu, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:La_Catedral_de_Comaygua_en_2018.jpg |
 | 3. Quand et où ? | `carte-villes.svg` | Mapa con Comayagua y Sonsonate | Creado para esta presentación (Natural Earth) | `tools/generar-mapas.py` |
