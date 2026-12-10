@@ -6,7 +6,7 @@
    el navegador instala un service worker nuevo y se rehace la caché. */
 self.window = self;
 importScripts("media/disponibles.js");
-const VERSION = "tapis-" + (self.MEDIA_VERSION || "0") + "-e3";
+const VERSION = "tapis-" + (self.MEDIA_VERSION || "0") + "-e4";
 const CORE = [
   "./", "index.html", "presenter.html", "styles.css", "data.js", "app.js", "media/disponibles.js",
   "fonts/fonts.css", "fonts/fraunces-latin.woff2", "fonts/fraunces-latin-ext.woff2",
@@ -89,6 +89,11 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Netlify injects /.netlify/scripts/hud into the HTML: offline, answer with an empty script
+  if (url.pathname.startsWith("/.netlify/")) {
+    e.respondWith(fetch(req).catch(() => new Response("", { headers: { "Content-Type": "application/javascript" } })));
+    return;
+  }
   if (req.headers.has("range")) { e.respondWith(rangeResponse(req)); return; }
   e.respondWith(isMedia(url) || url.pathname.includes("/fonts/") ? fromCacheOrNet(req) : networkFirst(req));
 });
