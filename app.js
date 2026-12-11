@@ -144,8 +144,8 @@
     el.style.setProperty("--c", n.color);
     el.dataset.i = i;
 
-    // the animated map (type "zoom") shows its still image (poster) on the cover
-    const photos = n.pages.map((p) => (p.type === "image" ? p.src : p.type === "zoom" ? p.poster : null)).filter(isReady);
+    // the animated map (type "zoom") and the YouTube page show their still image (poster) on the cover
+    const photos = n.pages.map((p) => (p.type === "image" ? p.src : p.type === "zoom" || p.type === "youtube" ? p.poster : null)).filter(isReady);
     const posters = n.pages.filter((p) => p.type === "video" && isReady(p.src) && isReady(p.poster)).map((p) => p.poster);
     // covers prefer real photos; drawn SVGs (maps, illustrations) only fill the back of the stack
     const real = [...photos.filter((s) => !/\.svg$/i.test(s)), ...posters].slice(0, 3);

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Genera las ilustraciones propias (SVG 1920x1080, mismo estilo que los mapas):
 
-  media/semaine-sainte-jours.svg   Rameaux, Vendredi saint, Samedi saint (nodo grands-jours)
+  media/semaine-sainte-jours.svg   Vendredi saint, Samedi saint, Rameaux (nodo grands-jours)
   media/semaine-sainte-table.svg   poisson forrado / pas de viande / pas d'alcool (nodo repas)
 
 Uso:  python tools/generar-ilustraciones.py
@@ -157,13 +157,13 @@ def candle():
 def jours():
     body = [text(960, 150, "LA SEMAINE SAINTE", 46, 800, "#ffd166", 0.22)]
     for cx, color, icon, title, sub in (
-        (360, "#2a9d5c", palm(), "Dimanche des Rameaux", "On sort avec des rameaux"),
-        (960, "#8e4dff", cross_procession(), "Vendredi saint", "La grande procession"),
-        (1560, "#e9b949", candle(), "Samedi saint", "Sábado de Gloria : la veillée"),
+        (360, "#8e4dff", cross_procession(), "Vendredi saint", "La grande procession"),
+        (960, "#e9b949", candle(), "Samedi saint", "Sábado de Gloria : la veillée"),
+        (1560, "#2a9d5c", palm(), "Dimanche des Rameaux", "On sort avec des rameaux"),
     ):
         body += [disc(cx, 510, 215, color), g(cx, 510, icon, 0.9),
                  text(cx, 840, title, 52, 800), text(cx, 905, sub, 32, 500, "#c9c3ea")]
-    # flechas: domingo -> viernes -> sábado
+    # flechas: viernes -> sábado -> domingo
     for x0 in (618, 1218):
         body.append(f'<path d="M{x0} 510 L{x0 + 70} 510" stroke="#ffd166" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20"/>'
                     f'<path d="M{x0 + 66} 484 L{x0 + 96} 510 L{x0 + 66} 536" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')

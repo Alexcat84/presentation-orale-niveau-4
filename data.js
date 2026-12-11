@@ -110,20 +110,17 @@ window.PRESENTATION = {
       title: "Les grands jours",
       color: "#5fb46f",
       speaker: "Alexis",
-      chips: ["Dimanche des Rameaux", "Vendredi saint", "Samedi saint"],
+      chips: ["Vendredi saint", "Samedi saint", "Dimanche des Rameaux"],
       script:
-        "La Semaine sainte commence avec le dimanche des Rameaux. Ce jour-là, tout le monde sort avec des rameaux. Le Vendredi saint, c’est le jour le plus important : tout le monde participe à la procession. Regardez : voici la procession du Vendredi saint à Izalco, au Salvador. Elle sort de l’église et elle passe sur les tapis. (Vidéo : 1 min 10 s.) Ensuite, il y a le Samedi saint : chez nous, on l’appelle « Sábado de Gloria ». C’est un jour plus calme. Le soir, on célèbre la veillée pascale avec des bougies.",
+        "Le Vendredi saint, c’est le jour le plus important : tout le monde participe à la procession. Ensuite, il y a le Samedi saint : chez nous, on l’appelle « Sábado de Gloria ». C’est un jour plus calme. Le soir, on célèbre la veillée pascale avec des bougies. Il y a aussi le dimanche des Rameaux : ce jour-là, tout le monde sort avec des rameaux. Maintenant, regardez : voici la procession du Vendredi saint à Izalco, au Salvador. Elle sort de l’église et elle passe sur les tapis. (Vidéo : 1 min 10 s.)",
       links: [
         { text: "YouTube : Procession du Santo Entierro à Izalco (Sonsonate)", href: "https://www.youtube.com/watch?v=FknAaZPFKSU" },
         { text: "YouTube : Miércoles Santo à Sonsonate (2024)", href: "https://www.youtube.com/watch?v=Xa-sT6O0StM" }
       ],
       pages: [
-        { type: "image", src: "media/semaine-sainte-jours.svg", caption: "Rameaux, Vendredi saint et Samedi saint" },
-        { type: "image", src: "media/rameaux.webp", caption: "Le dimanche des Rameaux", placeholder: "Le dimanche des Rameaux : tout le monde sort avec des rameaux" },
-        { type: "image", src: "media/vendredi-saint.webp", caption: "Le Vendredi saint", placeholder: "Le Vendredi saint : la procession sur les tapis" },
+        { type: "image", src: "media/semaine-sainte-jours.svg", caption: "Vendredi saint, Samedi saint et dimanche des Rameaux" },
         // vidéo YouTube incrustée (jamais téléchargée) : de 2:00 à 3:10, la procession sort de l’église et passe sur les tapis
-        { type: "youtube", id: "FknAaZPFKSU", start: 120, end: 190, flag: "sv", poster: "media/izalco-procession.webp", caption: "Vendredi saint : la procession à Izalco" },
-        { type: "image", src: "media/samedi-saint.webp", caption: "Le Samedi saint (Sábado de Gloria)", placeholder: "Le Samedi saint : la veillée pascale" }
+        { type: "youtube", id: "FknAaZPFKSU", start: 120, end: 190, flag: "sv", poster: "media/izalco-procession.webp", caption: "Vendredi saint : la procession à Izalco" }
       ]
     },
     {

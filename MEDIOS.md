@@ -13,15 +13,9 @@ Pipeline (igual que el del parcours):
 - **Vídeos:** MP4 H.264, lado corto 720 px, 30 fps, sin audio (salvo `--con-audio`), `ffmpeg -preset veryfast`, objetivo de 1 a 5 MB. Si pasa de 5 MB se vuelve a comprimir. Póster JPG tomado al 85 % del vídeo, cuando la alfombra ya está casi terminada.
 - Si grabáis en vídeo normal en vez de timelapse: `python tools/procesar-medios.py --acelerar 8` (8 veces más rápido).
 
-## Huecos pendientes (vuestros): las fotos de los tres días
+## Huecos pendientes
 
-| Nodo | Qué va | Carpeta cruda | Archivo final en `media/` | Crédito |
-|---|---|---|---|---|
-| 5. Les grands jours | Foto del Domingo de Ramos: gente con ramos de palma | `media-crudos/rameaux/` | `rameaux.webp` | Photo : Eugenia & Alexis |
-| 5. Les grands jours | Foto del Viernes Santo: procesión, alfombras | `media-crudos/vendredi-saint/` | `vendredi-saint.webp` | Photo : Eugenia & Alexis |
-| 5. Les grands jours | Foto del Sábado de Gloria | `media-crudos/samedi-saint/` | `samedi-saint.webp` | Photo : Eugenia & Alexis |
-
-Hasta que pongáis la foto, cada hueco muestra un placeholder verde con el texto de la foto que falta. Fotos propias o de la familia, no de periódicos ni de redes sociales. Si la foto es de otra persona, añadid su crédito en la página «Photos et cartes» de `data.js`.
+Ninguno. La diapositiva «Les grands jours» muestra solo la ilustración de los tres días y el vídeo (sin fotos, a petición de Alexis). Si más adelante queréis añadir una foto: cread una carpeta en `media-crudos/`, añadid su hueco en `tools/medios.json` y su página en `data.js`.
 
 ## Imágenes que nos pasasteis (carpeta `Images`)
 
@@ -53,7 +47,7 @@ Fotos de Wikimedia Commons, solo con licencia que lo permite (CC0, CC BY o CC BY
 | 3. Quand et où ? | `carte-villes.svg` | Mapa con Comayagua y Sonsonate | Creado para esta presentación (Natural Earth) | `tools/generar-mapas.py` |
 | 3. Quand et où ? | `comayagua-rue.webp` | Calle de Comayagua con alfombras (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Saw_dust_Carpet_Comayagua_Honduras_(2).jpg |
 | 3. Quand et où ? | `sonsonate-nazareno.webp` | Jesús Nazareno en Sonsonate (SV) | Tatiana Flores de Constante, CC BY 4.0 | https://commons.wikimedia.org/wiki/File:20230403_Jes%C3%BAs_Nazareno_Sonsonate.jpg |
-| 5. Les grands jours | `semaine-sainte-jours.svg` | Ilustración: Ramos, Viernes Santo y Sábado de Gloria | Creada para esta presentación | `tools/generar-ilustraciones.py` |
+| 5. Les grands jours | `semaine-sainte-jours.svg` | Ilustración: Viernes Santo, Sábado de Gloria y Domingo de Ramos | Creada para esta presentación | `tools/generar-ilustraciones.py` |
 | 6. Les participants | `comayagua-procession.webp` | Procesión en Comayagua (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Holy_Week_procession_Comayagua_Honduras_(1).jpg |
 | 6. Les participants | `izalco-procession.webp` | Procesión en Izalco (SV) | Aherrera1996, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_de_Semana_Santa_en_Izalco.jpg |
 | 7. Les repas | `semaine-sainte-table.svg` | Ilustración: pescado forrado sí, carne no, alcohol no | Creada para esta presentación | `tools/generar-ilustraciones.py` |
@@ -72,7 +66,7 @@ Notas:
 
 Solo hay un vídeo en la presentación: la procesión del Santo Entierro en Izalco (canal SINOPSIS FILMS), https://www.youtube.com/watch?v=FknAaZPFKSU
 
-- **Dónde:** nodo 5 «Les grands jours», página 4, justo después de la foto del Viernes Santo y antes del Sábado de Gloria. Lleva la bandera del Salvador.
+- **Dónde:** nodo 5 «Les grands jours», página 2, después de la ilustración de los tres días (Viernes Santo, Sábado de Gloria y Domingo de Ramos). Es el cierre de la diapositiva. Lleva la bandera del Salvador.
 - **Tramo:** de 2:00 a 3:10 (70 segundos). Es el tramo en que la procesión sale de la iglesia, se ven las calles con alfombras desde el aire, la urna de cerca y la gente sobre las alfombras de aserrín. Antes del 2:00 todo pasa dentro de la iglesia; después del 3:10 vienen la banda y las velas, ya sin alfombras.
 - **Cómo funciona:**
   - el reproductor se carga solo en esa página y arranca solo;
