@@ -86,6 +86,15 @@ Es un reproductor de YouTube incrustado, nunca descargado, con estos campos: `id
 - `K` manda `pauseVideo` / `playVideo` por `postMessage` (`enablejsapi=1`).
 - Sin red no se carga nada y aparece un aviso.
 
+### 4d. Página `type: "zoom"` y campo `flag`
+
+- **`type: "zoom"`:** mapa animado del nodo 1, con los campos `poster` (imagen fija para la portada), `caption` y `zoom` (`s`, `sm`, `hn`, `sv`). Los valores los imprime `tools/generar-mapa-zoom.py`.
+  - Son cinco capas SVG centradas en Centroamérica: A (América), M (México y el Caribe), B (Centroamérica), HN y SV.
+  - `zoomSet(t)` calcula todo con un solo número, el zoom de A (de 1 a `s`). M se dibuja a z/`sm` y B a z/`s`; cada capa aparece cuando ya cubre la página.
+  - Al final entran Honduras y El Salvador desde lados opuestos y luego saltan las banderas.
+  - La animación arranca en `enterPage` (0,9 s de espera y 5,2 s de zoom) y se reinicia cada vez que se entra en la página. Con «reducir movimiento» se muestra directamente el final.
+- **`flag: "hn"` o `"sv"`:** en una página `image` o `youtube`, muestra arriba a la izquierda la bandera y el nombre del país de esa foto.
+
 ## 5. Cómo se desplegaba el parcours
 
 Comprobado con la CLI de Netlify (`netlify api listSites` y `listSiteDeploys`):

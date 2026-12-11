@@ -10,6 +10,7 @@
   const fr = (s) => String(s ?? "").replace(/ ([!?:;»])/g, " $1").replace(/« /g, "« ");
   // Flag emoji are not drawn on Windows: replace 🇭🇳 / 🇸🇻 with local SVG flags.
   const FLAGS = { hn: "media/flags/hn.svg", sv: "media/flags/sv.svg" };
+  const FLAG_NAMES = { hn: "Honduras", sv: "Salvador" };
   const flagCodes = (s) => [...String(s ?? "").matchAll(/([\u{1F1E6}-\u{1F1FF}]{2})/gu)].map((m) => [...m[1]].map((c) => String.fromCharCode(c.codePointAt(0) - 0x1f1e6 + 97)).join(""));
   const flagify = (html) => html.replace(/([\u{1F1E6}-\u{1F1FF}]{2})/gu, (pair) => {
     const code = [...pair].map((c) => String.fromCharCode(c.codePointAt(0) - 0x1f1e6 + 97)).join("");
@@ -143,7 +144,8 @@
     el.style.setProperty("--c", n.color);
     el.dataset.i = i;
 
-    const photos = n.pages.filter((p) => p.type === "image" && isReady(p.src)).map((p) => p.src);
+    // the animated map (type "zoom") shows its still image (poster) on the cover
+    const photos = n.pages.map((p) => (p.type === "image" ? p.src : p.type === "zoom" ? p.poster : null)).filter(isReady);
     const posters = n.pages.filter((p) => p.type === "video" && isReady(p.src) && isReady(p.poster)).map((p) => p.poster);
     // covers prefer real photos; drawn SVGs (maps, illustrations) only fill the back of the stack
     const real = [...photos.filter((s) => !/\.svg$/i.test(s)), ...posters].slice(0, 3);
@@ -184,7 +186,19 @@
       const pg = h("div", "page");
       const count = `<span class="count">${k + 1} / ${total}</span>`;
       const cap = `<div class="cap"><span class="txt">${rich(p.caption)}</span>${count}</div>`;
-      if (p.type === "text") {
+      // flag: "hn" | "sv"  ->  badge with the country of this photo (top left)
+      const flag = FLAG_NAMES[p.flag] ? `<div class="pflag"><img class="flag" src="${FLAGS[p.flag]}" alt="">${FLAG_NAMES[p.flag]}</div>` : "";
+      if (p.type === "zoom") {
+        // animated map: America -> Central America -> Honduras + El Salvador (see zoomPlay)
+        pg.classList.add("zoompage");
+        const z = p.zoom || {};
+        const L = (k) => `<img class="zl z-${k}" data-src="media/zoom-${k}.svg" alt="" decoding="async">`;
+        pg.innerHTML = `
+          <div class="zmap" data-s="${+z.s || 1}" data-sm="${+z.sm || 1}">${L("a")}${L("m")}${L("b")}${L("hn")}${L("sv")}
+            <div class="zring"></div>
+            ${["hn", "sv"].map((c) => (z[c] ? `<img class="zflag zf-${c}" src="${FLAGS[c]}" alt="${c.toUpperCase()}" style="left:${z[c][0]}%;top:${z[c][1]}%">` : "")).join("")}
+          </div>${cap}`;   // starting state (the Americas) comes from the CSS
+      } else if (p.type === "text") {
         pg.classList.add("textpage");
         pg.innerHTML = `
           <div class="emoji">${p.emoji || ""}</div>
@@ -206,10 +220,10 @@
             <div class="yt-hint">La vidéo ne démarre pas ? Le lien YouTube est dans les notes (N).</div>
           </div>
           <div class="ytshield"></div>
-          <div class="badge-video">YOUTUBE</div>${cap}`;
+          <div class="badge-video">YOUTUBE</div>${flag}${cap}`;
       } else if (!isReady(p.src)) {
         pg.classList.add("ph");
-        pg.innerHTML = placeholderHTML(p) + cap;
+        pg.innerHTML = placeholderHTML(p) + flag + cap;
       } else if (p.type === "video") {
         pg.classList.add("vid");
         const poster = isReady(p.poster) ? p.poster : "";
@@ -228,7 +242,7 @@
         if (/\.svg$/i.test(p.src)) pg.classList.add("svgimg");
         pg.innerHTML = `
           <img class="blur" data-src="${esc(p.src)}" alt="">
-          <img class="media" data-src="${esc(p.src)}" alt="${esc(p.caption)}" decoding="async">${cap}`;
+          <img class="media" data-src="${esc(p.src)}" alt="${esc(p.caption)}" decoding="async">${flag}${cap}`;
       }
       book.appendChild(pg);
     });
@@ -332,16 +346,64 @@
   function setDots(i, p) {
     [...nodeEls[i].querySelectorAll(".dots i")].forEach((d, k) => { d.className = k === p ? "on" : k < p ? "seen" : ""; });
   }
-  function stopVideos(except) {
+  function stopVideos(except, keepPage) {
     document.querySelectorAll("video").forEach((v) => { if (v !== except && !v.paused) v.pause(); });
-    ytUnload(except && except.closest(".page"));
+    ytUnload(keepPage || (except && except.closest(".page")));
+    zoomStop(keepPage);
   }
   function enterPage(i, p) {
     const pg = pagesOf(i)[p];
     const v = pg && $("video", pg);
-    stopVideos(v);
+    stopVideos(v, pg);
     if (v) { try { v.currentTime = 0; } catch (_) {} v.play().catch(() => {}); }
     if (pg && pg.classList.contains("yt")) ytLoad(pg);
+    if (pg && pg.classList.contains("zoompage")) zoomPlay(pg);
+  }
+
+  /* ---------------- Animated map (page type "zoom") ---------------- */
+  // Five layers centred on Central America: A = the Americas (page frame), M = Mexico
+  // and the Caribbean, B = Central America in detail (M and B are 160 % of the page so
+  // their edges never show), then Honduras and El Salvador light up, then the flags.
+  // One number drives everything: z, the zoom of the Americas map (1 -> s).
+  // A is drawn at z, M at z / sm and B at z / s; each layer fades in when it is big
+  // enough to cover the page and the layer behind it fades out.
+  const ZOOM_WAIT = 900, ZOOM_DUR = 5200, ZOOM_TAIL = 2200;
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const zoomRaf = new Map();
+  function zoomSet(pg, t) {
+    // t: 0 = America, 1 = end of the zoom, 1 -> 1 + tail = the two countries and the flags
+    const box = $(".zmap", pg);
+    const S = +box.dataset.s, SM = +box.dataset.sm;
+    const e = smooth(clamp01(t));
+    const z = Math.exp(Math.log(S) * e);
+    const sM = z / SM, sB = z / S;
+    const inM = clamp01((sM - 0.65) / 0.3), inB = clamp01((sB - 0.65) / 0.3);
+    const set = (k, scale, op, extra = "") => { const el = $(".z-" + k, pg); el.style.transform = `scale(${scale})${extra}`; el.style.opacity = op; };
+    set("a", z, inM >= 1 ? 0 : 1);
+    set("m", sM, inB >= 1 ? 0 : inM);
+    set("b", sB, inB);
+    const tail = (t - 1) * (ZOOM_DUR / ZOOM_TAIL);   // 0..1 after the zoom
+    const cHN = smooth(clamp01(tail / 0.45)), cSV = smooth(clamp01((tail - 0.2) / 0.45));
+    set("hn", sB, cHN, ` translate(${(1 - cHN) * 6}%, ${-(1 - cHN) * 4}%)`);
+    set("sv", sB, cSV, ` translate(${-(1 - cSV) * 6}%, ${(1 - cSV) * 4}%)`);
+    pg.querySelectorAll(".zflag").forEach((f, k) => f.classList.toggle("on", tail > 0.62 + k * 0.16));
+    $(".zring", pg).classList.toggle("off", t > 0);
+  }
+  function zoomPlay(pg) {
+    zoomStop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return zoomSet(pg, 1 + ZOOM_TAIL / ZOOM_DUR);
+    zoomSet(pg, 0);
+    const t0 = performance.now() + ZOOM_WAIT, tEnd = 1 + ZOOM_TAIL / ZOOM_DUR;
+    const tick = (now) => {
+      const t = Math.min(tEnd, Math.max(0, (now - t0) / ZOOM_DUR));
+      zoomSet(pg, t);
+      if (t < tEnd) zoomRaf.set(pg, requestAnimationFrame(tick)); else zoomRaf.delete(pg);
+    };
+    zoomRaf.set(pg, requestAnimationFrame(tick));
+  }
+  function zoomStop(keepPage) {
+    zoomRaf.forEach((id, pg) => { if (pg !== keepPage) { cancelAnimationFrame(id); zoomRaf.delete(pg); } });
   }
 
   /* ---------------- YouTube (embedded, never downloaded) ---------------- */

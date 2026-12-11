@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Genera las ilustraciones propias (SVG 1920x1080, mismo estilo que los mapas):
 
-  media/semaine-sainte-jours.svg   Dimanche des Rameaux + Vendredi saint (nodo activites)
+  media/semaine-sainte-jours.svg   Rameaux, Vendredi saint, Samedi saint (nodo grands-jours)
   media/semaine-sainte-table.svg   poisson forrado / pas de viande / pas d'alcool (nodo repas)
 
 Uso:  python tools/generar-ilustraciones.py
@@ -140,17 +140,33 @@ def g(x, y, inner, scale=1.0):
 
 # ---------- composiciones ----------
 
+def candle():
+    # cirio pascual: la veillée del Sábado de Gloria
+    return ('<ellipse cx="0" cy="-118" rx="70" ry="90" fill="#ffd166" opacity=".22"/>'
+            '<path d="M0 -190 C26 -150 24 -112 0 -98 C-24 -112 -26 -150 0 -190Z" fill="#ffb347"/>'
+            '<path d="M0 -160 C12 -138 11 -118 0 -110 C-11 -118 -12 -138 0 -160Z" fill="#fff3c4"/>'
+            '<line x1="0" y1="-98" x2="0" y2="-80" stroke="#3a2410" stroke-width="5"/>'
+            '<rect x="-46" y="-80" width="92" height="240" rx="10" fill="#f6efe2"/>'
+            '<rect x="-46" y="-80" width="22" height="240" rx="10" fill="#fff" opacity=".6"/>'
+            '<rect x="-7" y="-50" width="14" height="70" rx="3" fill="#b3122e"/>'
+            '<rect x="-24" y="-30" width="48" height="14" rx="3" fill="#b3122e"/>'
+            '<rect x="-46" y="60" width="92" height="12" fill="#e9b949"/>'
+            '<rect x="-80" y="160" width="160" height="22" rx="11" fill="#e9b949"/>')
+
+
 def jours():
     body = [text(960, 150, "LA SEMAINE SAINTE", 46, 800, "#ffd166", 0.22)]
     for cx, color, icon, title, sub in (
-        (560, "#2a9d5c", palm(), "Dimanche des Rameaux", "Tout le monde sort avec des rameaux"),
-        (1360, "#8e4dff", cross_procession(), "Vendredi saint", "Tout le monde suit la procession"),
+        (360, "#2a9d5c", palm(), "Dimanche des Rameaux", "On sort avec des rameaux"),
+        (960, "#8e4dff", cross_procession(), "Vendredi saint", "La grande procession"),
+        (1560, "#e9b949", candle(), "Samedi saint", "Sábado de Gloria : la veillée"),
     ):
-        body += [disc(cx, 500, 250, color), g(cx, 500, icon, 1.05),
-                 text(cx, 860, title, 62, 800), text(cx, 930, sub, 36, 500, "#c9c3ea")]
-    # flecha del domingo al viernes
-    body.append('<path d="M880 500 L1030 500" stroke="#ffd166" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>'
-                '<path d="M1022 470 L1058 500 L1022 530" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>')
+        body += [disc(cx, 510, 215, color), g(cx, 510, icon, 0.9),
+                 text(cx, 840, title, 52, 800), text(cx, 905, sub, 32, 500, "#c9c3ea")]
+    # flechas: domingo -> viernes -> sábado
+    for x0 in (618, 1218):
+        body.append(f'<path d="M{x0} 510 L{x0 + 70} 510" stroke="#ffd166" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20"/>'
+                    f'<path d="M{x0 + 66} 484 L{x0 + 96} 510 L{x0 + 66} 536" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')
     return frame("".join(body))
 
 

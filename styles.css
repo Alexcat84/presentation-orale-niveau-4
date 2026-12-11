@@ -346,3 +346,30 @@ body.ui-pin #brand, body.ui-pin #progress, body.ui-pin #tools { opacity: 1; poin
   .page.flip-out, .page.flip-in { animation-duration: .01s; }
   #aurora i, #rays, .title-card .mandala { animation: none; }
 }
+
+/* animated map (page type "zoom"): America -> Central America -> Honduras + El Salvador */
+.page.zoompage { background: radial-gradient(85% 85% at 50% 48%, #2a1650, #0d0618); }
+.zmap { position: absolute; inset: 0; overflow: hidden; }
+/* dark band under the caption: the map goes all the way down */
+.page.zoompage::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(13,6,24,0), rgba(13,6,24,.88) 55%); }
+.page.zoompage .cap { z-index: 2; }
+.zmap .zl { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; transform-origin: 50% 50%; opacity: 0; pointer-events: none; }
+.zmap .z-a { left: 0; top: 0; width: 100%; height: 100%; opacity: 1; }
+.zmap .zring { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%;
+  border: 6px solid #ffd27a; box-shadow: 0 0 40px rgba(255,210,122,.7), inset 0 0 30px rgba(255,210,122,.35);
+  animation: zring 1.3s ease-out infinite; transition: opacity .4s; }
+.zmap .zring.off { opacity: 0; animation: none; }
+@keyframes zring { 0% { transform: scale(.55); opacity: 1 } 100% { transform: scale(1.5); opacity: 0 } }
+.zmap .zflag { position: absolute; width: 132px; height: auto; transform: translate(-50%, -50%) scale(0); opacity: 0; border-radius: 10px;
+  box-shadow: 0 0 0 4px #fff, 0 16px 40px rgba(0,0,0,.6); transition: transform .55s cubic-bezier(.3,1.6,.5,1), opacity .3s; }
+.zmap .zflag.on { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+/* country of a photo (field "flag" of a page) */
+.page .pflag { position: absolute; top: 56px; left: 56px; z-index: 5; display: flex; align-items: center; gap: 18px;
+  padding: 12px 30px 12px 16px; border-radius: 99px; background: rgba(12,6,22,.72); border: 2px solid rgba(255,255,255,.22);
+  font: 700 36px var(--ui); color: #fff; letter-spacing: .02em; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.page .pflag .flag { height: 44px; border-radius: 6px; vertical-align: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .zmap .zring { animation: none; }
+}
