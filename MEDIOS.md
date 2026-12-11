@@ -54,10 +54,20 @@ Notas:
 - Banderas `flags/hn.svg` y `flags/sv.svg`: dibujo propio y simplificado (sin escudo detallado).
 - Los mapas salen de `tools/generar-mapas.py` con Natural Earth 1:10m (dominio público). Las instrucciones están al principio del script.
 
-## Vídeos de YouTube (solo enlace, nunca descargados)
+## Vídeos de YouTube (enlazados o incrustados, nunca descargados)
 
 Aparecen en las notas (N) y en el modo presentador (P) del nodo correspondiente:
 - Nodo 4: https://www.youtube.com/watch?v=N3bkXOAS4YE (Un MINuto con Honduras: alfombras de Comayagua) · https://www.youtube.com/watch?v=WYgR9-o9tC8 (Documental Alfombras de Comayagua)
 - Nodo 5: https://www.youtube.com/watch?v=Xa-sT6O0StM (Miércoles Santo en Sonsonate 2024) · https://www.youtube.com/watch?v=FknAaZPFKSU (Procesión del Santo Entierro, Izalco)
 
-En Wikimedia Commons no hay ningún vídeo con licencia libre de las alfombras de Honduras o El Salvador. El único vídeo dentro de la presentación será vuestro timelapse.
+En Wikimedia Commons no hay ningún vídeo con licencia libre de las alfombras de Honduras o El Salvador.
+
+**Vídeo incrustado (pedido por Alexis):**
+- **Dónde:** nodo 5, página 5, la procesión del Santo Entierro en Izalco (canal SINOPSIS FILMS), del minuto 2:00 al 4:00.
+- **Cómo funciona:**
+  - el reproductor de YouTube se carga solo en esa página y arranca solo;
+  - `K` o `Entrée` lo pausan y lo reanudan;
+  - al salir de la página se apaga.
+- **Lo que necesita:** Internet. Sin red se ve el aviso «Vidéo YouTube : il faut Internet.».
+- **Pendiente de comprobar:** en el navegador automatizado de las pruebas este vídeo concreto sale como «no disponible», mientras que otros vídeos sí se reproducen. Hay que probarlo en un navegador normal. Si no arranca en 10 segundos, aparece un aviso con el enlace en las notas.
+- **Para cambiar de vídeo o de tramo:** se cambian `id`, `start` y `end` (en segundos) en `data.js`.

@@ -77,6 +77,15 @@ Sitio estático sin build:
   - los capítulos inactivos se oscurecen con `filter: brightness`, para que la alfombra no se vea a través de ellos.
 - **Paleta:** oro, morado nazareno, carmesí, naranja aserrín, verde palma, lila, fucsia e índigo. Los mapas y las ilustraciones usan el mismo fondo morado.
 
+### 4c. Página `type: "youtube"`
+
+Es un reproductor de YouTube incrustado, nunca descargado, con estos campos: `id`, `start`, `end`, `poster`, `caption`.
+
+- El iframe (youtube-nocookie) se crea en `enterPage` y se elimina en `stopVideos`.
+- Una capa transparente encima deja los clics y el teclado a la presentación.
+- `K` manda `pauseVideo` / `playVideo` por `postMessage` (`enablejsapi=1`).
+- Sin red no se carga nada y aparece un aviso.
+
 ## 5. Cómo se desplegaba el parcours
 
 Comprobado con la CLI de Netlify (`netlify api listSites` y `listSiteDeploys`):

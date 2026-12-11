@@ -118,7 +118,9 @@ window.PRESENTATION = {
         { type: "image", src: "media/rameaux.webp", optional: true, caption: "Le dimanche des Rameaux" },
         { type: "image", src: "media/santa-tecla-tapis.webp", caption: "Un tapis dans une rue du Salvador", placeholder: "Un tapis dans une rue du Salvador" },
         { type: "image", src: "media/comayagua-procession.webp", caption: "La procession à Comayagua", placeholder: "La procession à Comayagua" },
-        { type: "image", src: "media/izalco-procession.webp", caption: "La procession à Izalco (Sonsonate)", placeholder: "La procession à Izalco" }
+        { type: "image", src: "media/izalco-procession.webp", caption: "La procession à Izalco (Sonsonate)", placeholder: "La procession à Izalco" },
+        // vídeo de YouTube incrustado (nunca descargado): del minuto 2:00 al 4:00, necesita Internet
+        { type: "youtube", id: "FknAaZPFKSU", start: 120, end: 240, poster: "media/izalco-procession.webp", caption: "La procession à Izalco, en vidéo" }
       ]
     },
     {
@@ -188,6 +190,7 @@ window.PRESENTATION = {
             { text: "Tapis à Santa Tecla : Ll1324, CC0", href: "https://commons.wikimedia.org/wiki/File:Afombras_en_las_calles_de_El_Salvador_Viernes_Santo_.jpg" },
             { text: "Tapis à San Salvador : PatriciaTT, CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Alfombra_de_Semana_Santa_en_el_barrio_de_San_Jacinto.JPG" },
             { text: "Photos redimensionnées. Source : Wikimedia Commons." },
+            { text: "Vidéo (extrait de 2:00 à 4:00) : SINOPSIS FILMS, YouTube", href: "https://www.youtube.com/watch?v=FknAaZPFKSU" },
             { text: "Cartes : créées pour cette présentation (données Natural Earth, domaine public)." }
           ]
         }

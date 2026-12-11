@@ -196,6 +196,17 @@
         pg.innerHTML = `
           <div class="list-head"><span class="emoji">${p.emoji || ""}</span><h3>${rich(p.title)}</h3></div>
           <ul>${(p.items || []).map((it) => `<li>${it.href ? `<a href="${esc(it.href)}" target="_blank" rel="noopener">${rich(it.text)}</a>` : rich(it.text)}</li>`).join("")}</ul>${cap}`;
+      } else if (p.type === "youtube") {
+        // embedded YouTube player, loaded only while its page is open (see ytLoad)
+        pg.classList.add("yt");
+        pg.innerHTML = `
+          ${isReady(p.poster) ? `<img class="blur" data-src="${esc(p.poster)}" alt="">` : ""}
+          <div class="ytframe" data-yt="${esc(p.id)}" data-start="${+p.start || 0}" data-end="${+p.end || 0}" data-title="${esc(p.caption)}">
+            <div class="yt-off"><div class="yt-off-icon">📶</div><div>Vidéo YouTube : il faut Internet.</div></div>
+            <div class="yt-hint">La vidéo ne démarre pas ? Le lien YouTube est dans les notes (N).</div>
+          </div>
+          <div class="ytshield"></div>
+          <div class="badge-video">YOUTUBE</div>${cap}`;
       } else if (!isReady(p.src)) {
         pg.classList.add("ph");
         pg.innerHTML = placeholderHTML(p) + cap;
@@ -323,13 +334,67 @@
   }
   function stopVideos(except) {
     document.querySelectorAll("video").forEach((v) => { if (v !== except && !v.paused) v.pause(); });
+    ytUnload(except && except.closest(".page"));
   }
   function enterPage(i, p) {
     const pg = pagesOf(i)[p];
     const v = pg && $("video", pg);
     stopVideos(v);
     if (v) { try { v.currentTime = 0; } catch (_) {} v.play().catch(() => {}); }
+    if (pg && pg.classList.contains("yt")) ytLoad(pg);
   }
+
+  /* ---------------- YouTube (embedded, never downloaded) ---------------- */
+  // The player is created when its page opens and removed when it closes, so it
+  // always starts at "start" and never plays in the background. A transparent
+  // shield covers it: clicks and the keyboard stay with the presentation, and
+  // K / Entrée pause or resume it through the player's postMessage API.
+  const YT = "https://www.youtube-nocookie.com";
+  const ytSend = (f, msg) => { try { f.contentWindow.postMessage(JSON.stringify(msg), YT); } catch (_) {} };
+  function ytLoad(pg) {
+    const box = $(".ytframe", pg);
+    if (!box) return;
+    box.classList.toggle("offline", !navigator.onLine);
+    if (!navigator.onLine || $("iframe", box)) return;
+    const q = new URLSearchParams({ autoplay: 1, start: box.dataset.start, end: box.dataset.end, controls: 0, rel: 0,
+      modestbranding: 1, iv_load_policy: 3, playsinline: 1, enablejsapi: 1, origin: location.origin });
+    const f = document.createElement("iframe");
+    f.src = `${YT}/embed/${box.dataset.yt}?${q}`;
+    f.title = box.dataset.title || "YouTube";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; compute-pressure";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.dataset.state = "-1";
+    f.dataset.want = "play"; // autoplay
+    f.addEventListener("load", () => ytSend(f, { event: "listening", id: box.dataset.yt, channel: "widget" }));
+    box.classList.remove("silent");
+    box.appendChild(f);
+    // no answer from the player after 10 s (blocked video, slow Wi-Fi): show a discreet hint
+    setTimeout(() => { if (f.isConnected && !f.dataset.duration) box.classList.add("silent"); }, 10000);
+  }
+  function ytUnload(keepPage) {
+    document.querySelectorAll(".ytframe iframe").forEach((f) => { if (!keepPage || !keepPage.contains(f)) f.remove(); });
+  }
+  function ytToggle(pg) {
+    const f = $(".ytframe iframe", pg);
+    if (!f) return ytLoad(pg);
+    // known state from the player, otherwise our last command (autoplay = "play")
+    const st = +f.dataset.state;
+    const playing = st === 1 || st === 3 ? true : st === 2 || st === 0 ? false : f.dataset.want === "play";
+    f.dataset.want = playing ? "pause" : "play";
+    if (playing) return ytSend(f, { event: "command", func: "pauseVideo", args: [] });
+    if (st === 0) ytSend(f, { event: "command", func: "seekTo", args: [+$(".ytframe", pg).dataset.start || 0, true] });
+    ytSend(f, { event: "command", func: "playVideo", args: [] });
+  }
+  window.addEventListener("message", (e) => {
+    if (e.origin !== YT) return;
+    let m; try { m = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+    const f = [...document.querySelectorAll(".ytframe iframe")].find((x) => x.contentWindow === e.source);
+    if (!f || !m) return;
+    const st = m.event === "onStateChange" ? m.info : m.info && m.info.playerState;
+    if (typeof st === "number") f.dataset.state = st;
+    if (m.info && typeof m.info.duration === "number" && m.info.duration) { f.dataset.duration = m.info.duration; f.parentNode.classList.remove("silent"); }
+  });
+  window.addEventListener("online", () => { const s = steps[cur]; if (s.kind === "node" && !peek) { const pg = pagesOf(s.n)[s.p]; if (pg && pg.classList.contains("yt")) ytLoad(pg); } });
   function showPage(i, from, to, animate) {
     const pages = pagesOf(i);
     const tok = ++flipToken[i];
@@ -467,7 +532,9 @@
   function toggleVideo() {
     const s = steps[cur];
     if (s.kind !== "node") return;
-    const v = $("video", pagesOf(s.n)[s.p]);
+    const pg = pagesOf(s.n)[s.p];
+    if (pg && pg.classList.contains("yt")) return ytToggle(pg);
+    const v = $("video", pg);
     if (v) v.paused ? v.play().catch(() => {}) : v.pause();
   }
 
