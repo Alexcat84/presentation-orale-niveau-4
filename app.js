@@ -418,25 +418,6 @@
   }
 
   /* ---------------- Go to step ---------------- */
-  const dock = $("#dock");
-  function buildDock() {
-    stops.forEach((k) => {
-      const s = steps[k];
-      let b;
-      if (s.kind === "overview") { b = h("button", "", "◎<span class='t'>Accueil</span>"); b.style.setProperty("--c", "#ffd166"); }
-      else if (s.kind === "end") { b = h("button", "", "✨<span class='t'>Merci</span>"); b.style.setProperty("--c", "#ffd166"); }
-      else {
-        const n = D.nodes[s.n];
-        b = h("button", "", `${n.emoji}<span class="t">${rich(n.title)}</span>`);
-        b.style.setProperty("--c", n.color);
-        b.title = `${s.n + 1}. ${n.title}`;
-      }
-      b.dataset.step = k;
-      b.onclick = () => go(k);
-      dock.appendChild(b);
-    });
-  }
-  buildDock();
   const kmax = $("#help .kmax"); if (kmax) kmax.textContent = Math.min(N, 9);
 
   function stateOf(k) {
@@ -460,10 +441,6 @@
     const st = stateOf(cur);
     root.style.setProperty("--accent", st.color);
     $("#progress-bar").style.width = (cur / (steps.length - 1)) * 100 + "%";
-    const btns = [...dock.children];
-    let on = btns[0];
-    btns.forEach((b) => { b.classList.remove("on"); if (+b.dataset.step <= cur) on = b; });
-    on.classList.add("on");
     document.body.classList.toggle("in-node", s.kind === "node" && !peek);
     document.body.classList.toggle("overview", s.kind !== "node" || peek);
     nodeEls.forEach((el, i) => el.classList.toggle("active", s.kind === "node" && s.n === i && !peek));
@@ -649,7 +626,7 @@
   function toggleFS() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); }
   function toggleHelp() { const hp = $("#help"); hp.hidden = !hp.hidden; }
   function toggleUI() { document.body.classList.toggle("ui-pin"); }
-  // the HUD stays hidden; it shows while the mouse is near the top or bottom edge
+  // the HUD stays hidden; it shows while the mouse is near the top edge
   const uiTimers = {};
   function uiZone(cls, on) {
     clearTimeout(uiTimers[cls]);
@@ -659,9 +636,8 @@
   window.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
     uiZone("ui-top", e.clientY < 70);
-    uiZone("ui-bottom", e.clientY > vh() - 70);
   });
-  document.documentElement.addEventListener("pointerleave", () => { uiZone("ui-top", false); uiZone("ui-bottom", false); });
+  document.documentElement.addEventListener("pointerleave", () => uiZone("ui-top", false));
   document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", (e) => {
     e.stopPropagation();
     ({ overview: togglePeek, notes: toggleNotes, fullscreen: toggleFS, help: toggleHelp, presenter: openPresenter })[b.dataset.act]();

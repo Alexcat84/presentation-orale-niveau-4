@@ -68,7 +68,7 @@ Sitio estático sin build:
 
 ### 4b. Tema «Semaine sainte» y pantalla completa (diciembre 2026)
 
-- **Sin HUD visible:** el nombre, el dock, la barra de progreso y los botones están ocultos. Aparecen al acercar el ratón al borde de arriba o de abajo; con `U` quedan fijos.
+- **Sin HUD visible:** el nombre, la barra de progreso y los botones están ocultos. Aparecen al acercar el ratón al borde de arriba; con `U` quedan fijos. El dock (la cinta de capítulos de abajo) se eliminó a petición de Alexis; para saltar de capítulo se usan las teclas `1` a `8`, `↑` / `↓` y `O`.
 - **Capítulos en 16:9** (`NODE_H` 900) y título 2400x1350: `fitBox` ya no reserva márgenes, así que cada capítulo, la portada y el «Merci» llenan la pantalla. El paso 0 encuadra la portada; `O` sigue mostrando la vista general.
 - **La portada y el cierre son una alfombra de aserrín** dibujada en SVG (`carpetSVG`), con un mandala que gira en su propia capa.
 - **Las líneas punteadas se sustituyen por una alfombra procesional:** un lazo cerrado que pasa por todos los capítulos.

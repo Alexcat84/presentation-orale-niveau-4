@@ -297,24 +297,14 @@ body.in-node .node:not(.active), body.in-node .title-card { filter: brightness(.
 body.overview .node:hover .book { box-shadow: 0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 14px var(--c); }
 
 /* ---------- HUD (oculto: aparece al acercar el ratón al borde, o con U) ---------- */
-#brand, #dock, #progress, #tools { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+#brand, #progress, #tools { opacity: 0; pointer-events: none; transition: opacity .45s ease; }
 body.ui-top #brand, body.ui-top #tools, body.ui-top #progress,
-body.ui-bottom #dock,
-body.ui-pin #brand, body.ui-pin #dock, body.ui-pin #progress, body.ui-pin #tools { opacity: 1; pointer-events: auto; }
+body.ui-pin #brand, body.ui-pin #progress, body.ui-pin #tools { opacity: 1; pointer-events: auto; }
 
 #brand { position: fixed; top: 18px; left: 22px; display: flex; align-items: center; gap: 10px;
   font: 600 14px var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); z-index: 10;
   padding: 6px 14px; border-radius: 99px; background: rgba(15,6,26,.6); }
 #brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); transition: background 1s; }
-
-#dock { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 10;
-  padding: 6px; border-radius: 99px; background: rgba(20,8,34,.72); border: 1px solid rgba(233,185,73,.25); backdrop-filter: blur(14px); }
-#dock button { height: 38px; min-width: 38px; padding: 0 12px; border-radius: 99px; display: flex; align-items: center; gap: 8px;
-  font: 600 14px var(--ui); color: var(--muted); transition: background .3s, color .3s; white-space: nowrap; }
-#dock button .t { display: none; }
-#dock button.on { background: var(--c); color: #170a26; }
-#dock button.on .t { display: inline; }
-#dock button:hover:not(.on) { background: rgba(255,255,255,.08); color: #fff; }
 
 #progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 11; background: rgba(255,255,255,.06); }
 #progress-bar { height: 100%; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width .6s ease, background 1s; }
@@ -327,7 +317,6 @@ body.ui-pin #brand, body.ui-pin #dock, body.ui-pin #progress, body.ui-pin #tools
 #notes { position: fixed; left: 16px; bottom: 16px; width: min(460px, calc(100vw - 32px)); max-height: 46vh; overflow: auto; z-index: 12;
   padding: 18px 20px; border-radius: 18px; background: rgba(16,7,28,.93); border: 1px solid rgba(255,255,255,.14);
   border-left: 4px solid var(--accent); transform: translateY(20px); opacity: 0; pointer-events: none; transition: all .35s; }
-body.ui-bottom #notes, body.ui-pin #notes { bottom: 76px; }
 #notes.open { transform: none; opacity: 1; pointer-events: auto; }
 .notes-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
   font: 700 13px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
@@ -351,8 +340,6 @@ body.ui-bottom #notes, body.ui-pin #notes { bottom: 76px; }
 .help-card > button { margin-top: 18px; padding: 10px 20px; border-radius: 99px; background: var(--gold); color: #170a26; font-weight: 700; }
 
 @media (max-width: 720px) {
-  #dock { bottom: 10px; max-width: calc(100vw - 32px); overflow-x: auto; }
-  #dock button.on .t { display: none; }
   #brand-text { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
