@@ -119,8 +119,8 @@ window.PRESENTATION = {
       ],
       pages: [
         { type: "image", src: "media/semaine-sainte-jours.svg", caption: "Vendredi saint, Samedi saint et dimanche des Rameaux" },
-        // vidéo YouTube incrustée (jamais téléchargée) : de 2:00 à 3:10, la procession sort de l’église et passe sur les tapis
-        { type: "youtube", id: "FknAaZPFKSU", start: 120, end: 190, flag: "sv", poster: "media/izalco-procession.webp", caption: "Vendredi saint : la procession à Izalco" }
+        // vidéo YouTube incrustée (jamais téléchargée) : de 2:00 à 3:10, le cortège sort de l’église et passe sur les tapis
+        { type: "youtube", id: "FknAaZPFKSU", start: 120, end: 190, flag: "sv", poster: "media/izalco-procession.webp", caption: "Vendredi saint : le cortège à Izalco" }
       ]
     },
     {
@@ -134,7 +134,7 @@ window.PRESENTATION = {
       script:
         "Les familles, les jeunes et les bénévoles participent. Il y a beaucoup d’activités : la fabrication des tapis pendant la nuit, la messe, le chemin de croix et le grand cortège du Vendredi saint. Les hommes qui portent les statues s’appellent les « cucuruchos ». Ils portent une longue tunique et un tissu sur la tête. À Comayagua, la tunique est rouge et blanche ; au Salvador, elle est souvent violette. Le violet est la couleur de la pénitence. Les visiteurs admirent les tapis : ce sont des décorations temporaires qui demandent beaucoup de travail.",
       pages: [
-        { type: "image", src: "media/fabrication-remplir.webp", caption: "Les jeunes et les bénévoles fabriquent les tapis", placeholder: "Les jeunes et les bénévoles fabriquent les tapis" },
+        { type: "image", src: "media/comayagua-pochoirs.webp", flag: "hn", caption: "Les jeunes et les bénévoles fabriquent les tapis", placeholder: "Les jeunes et les bénévoles fabriquent les tapis" },
         { type: "image", src: "media/procession-violette.webp", caption: "Les cucuruchos en violet", placeholder: "Les cucuruchos en violet" },
         { type: "image", src: "media/comayagua-procession.webp", flag: "hn", caption: "Les cucuruchos à Comayagua, en rouge et blanc", placeholder: "Les cucuruchos à Comayagua" }
       ]
@@ -207,7 +207,7 @@ window.PRESENTATION = {
             { text: "Procession à Izalco : Aherrera1996, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_de_Semana_Santa_en_Izalco.jpg" },
             { text: "Tapis à San Salvador : PatriciaTT, CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Alfombra_de_Semana_Santa_en_el_barrio_de_San_Jacinto.JPG" },
             { text: "Photos redimensionnées. Source : Wikimedia Commons." },
-            { text: "Images d’illustration (fabrication, participants, foi, repas) : fournies par Eugenia et Alexis." },
+            { text: "Images d’illustration (fabrication, participants, valeurs, repas) : fournies par Eugenia et Alexis." },
             { text: "Vidéo (extrait de 2:00 à 3:10) : SINOPSIS FILMS, YouTube", href: "https://www.youtube.com/watch?v=FknAaZPFKSU" },
             { text: "Cartes, aussi la carte animée : créées pour cette présentation (données Natural Earth, domaine public)." }
           ]

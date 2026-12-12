@@ -26,9 +26,9 @@ Son 10 PNG de 1448×1086 sin datos de cámara. Varias tienen detalles típicos d
 | IMG_7340 | `fabrication-sciure.webp` | 4. «On prépare la sciure colorée et les pochoirs» |
 | IMG_7342 | `fabrication-remplir.webp` | 4. «On remplit les motifs avec la sciure» |
 | IMG_7339 | `tapis-termine.webp` | 4. «Le tapis est terminé avant la procession» |
-| IMG_7343 | `familles-tapis.webp` | 6. «Les familles fabriquent les tapis, même les enfants» |
-| IMG_7341 | `procession-violette.webp` | 6. «Des hommes portent la statue sur leurs épaules» |
-| IMG_7344 | `procession-foi.webp` | 8. «La foi des croyants» |
+| IMG_7343 | `familles-tapis.webp` | 8. «Toute la famille travaille ensemble, même les enfants» |
+| IMG_7341 | `procession-violette.webp` | 6. «Les cucuruchos en violet» |
+| IMG_7344 | (ya no se usa, borrada) | Antes en 8. «La foi des croyants» |
 | IMG_7348 | `poisson-forrado.webp` | 7. «Le poisson « forrado », en soupe» |
 | IMG_7346 | `soupe-poisson.webp` | 7. «La soupe de poisson» |
 | IMG_7345 | `torrejas.webp` | 7. «Les torrejas, avec du sirop et de la cannelle» |
@@ -48,13 +48,13 @@ Fotos de Wikimedia Commons, solo con licencia que lo permite (CC0, CC BY o CC BY
 | 3. Quand et où ? | `comayagua-rue.webp` | Calle de Comayagua con alfombras (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Saw_dust_Carpet_Comayagua_Honduras_(2).jpg |
 | 3. Quand et où ? | `sonsonate-nazareno.webp` | Jesús Nazareno en Sonsonate (SV) | Tatiana Flores de Constante, CC BY 4.0 | https://commons.wikimedia.org/wiki/File:20230403_Jes%C3%BAs_Nazareno_Sonsonate.jpg |
 | 5. Les grands jours | `semaine-sainte-jours.svg` | Ilustración: Viernes Santo, Sábado de Gloria y Domingo de Ramos | Creada para esta presentación | `tools/generar-ilustraciones.py` |
-| 6. Les participants | `comayagua-procession.webp` | Procesión en Comayagua (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Holy_Week_procession_Comayagua_Honduras_(1).jpg |
-| 6. Les participants | `izalco-procession.webp` | Procesión en Izalco (SV) | Aherrera1996, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_de_Semana_Santa_en_Izalco.jpg |
+| 6. Les participants | `comayagua-pochoirs.webp` | Jóvenes rellenan una alfombra con moldes en Comayagua (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Saw_dust_carpet_Comayagua_Honduras_(1).jpg |
+| 6. Les participants | `comayagua-procession.webp` | Cucuruchos en rojo y blanco, Comayagua (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Holy_Week_procession_Comayagua_Honduras_(1).jpg |
+| 5. Les grands jours | `izalco-procession.webp` | Procesión en Izalco: solo como póster del vídeo | Aherrera1996, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_de_Semana_Santa_en_Izalco.jpg |
 | 7. Les repas | `semaine-sainte-table.svg` | Ilustración: pescado forrado sí, carne no, alcohol no | Creada para esta presentación | `tools/generar-ilustraciones.py` |
 | 8. Valeurs | `san-salvador-tapis.webp` | Alfombra larga, barrio San Jacinto (SV) | PatriciaTT, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Alfombra_de_Semana_Santa_en_el_barrio_de_San_Jacinto.JPG |
-| 8. Valeurs | `comayagua-procession-2.webp` | Procesión en Comayagua (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Holy_Week_procession_Comayagua_Honduras_(2).jpg |
 
-Retiradas en esta versión (sustituidas por vuestras imágenes, que se ven mejor): `comayagua-pochoirs.webp`, `comayagua-remplir.webp` y `santa-tecla-tapis.webp`. También se quitó el hueco del timelapse de la mini alfombra.
+Retiradas: `comayagua-remplir.webp` y `santa-tecla-tapis.webp` (sustituidas por vuestras imágenes), `procession-foi.webp` y `comayagua-procession-2.webp` (revisión de repeticiones). También se quitó el hueco del timelapse de la mini alfombra. `comayagua-pochoirs.webp` volvió en «Les participants», para que ninguna foto se repita entre nodos.
 
 Notas:
 - Las fotos de Comayagua de LeRoc son de 2004 y pequeñas (unos 380×560 px). Se ven algo suaves a pantalla completa. Si conseguís fotos propias de Comayagua, sustituidlas: poned el archivo en `media-crudos/comayagua-…/` y procesad.

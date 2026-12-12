@@ -1,11 +1,11 @@
 /* Generado por tools/procesar-medios.py: no editar a mano.
    Medios que existen en media/. Los que faltan se muestran como placeholder. */
-window.MEDIA_VERSION = "8895e0e893";
+window.MEDIA_VERSION = "65c78c2f31";
 window.MEDIA_READY = [
   "media/carte-pays.svg",
   "media/carte-villes.svg",
   "media/comayagua-cathedrale.webp",
-  "media/comayagua-procession-2.webp",
+  "media/comayagua-pochoirs.webp",
   "media/comayagua-procession.webp",
   "media/comayagua-rue.webp",
   "media/fabrication-remplir.webp",
@@ -15,7 +15,6 @@ window.MEDIA_READY = [
   "media/flags/sv.svg",
   "media/izalco-procession.webp",
   "media/poisson-forrado.webp",
-  "media/procession-foi.webp",
   "media/procession-violette.webp",
   "media/san-salvador-tapis.webp",
   "media/semaine-sainte-jours.svg",
