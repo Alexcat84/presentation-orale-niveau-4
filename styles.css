@@ -203,40 +203,36 @@ body.overview #embers { opacity: 1; }
 .page.yt .ytshield { position: absolute; inset: 0; z-index: 4; }
 .page.yt .badge-video { z-index: 5; }
 
-/* cover page */
-.page.cover {
-  background:
-    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--c) 62%, transparent), transparent 60%),
-    radial-gradient(80% 90% at 0% 100%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.035) 0 2px, transparent 3px) 0 0 / 26px 26px,
-    linear-gradient(135deg, #1f0b36, #0c0616);
-}
-.cover .txt { position: absolute; left: 100px; top: 96px; width: 720px; }
-.cover .kicker { font: 700 36px var(--ui); letter-spacing: .3em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 18px; }
-.cover .emoji { font-size: 108px; line-height: 1; margin: 30px 0 22px; display: flex; align-items: center; gap: 34px; }
-.cover .emoji .mark { font: 800 104px/1 var(--display); color: var(--c); letter-spacing: .02em; text-shadow: 0 8px 40px color-mix(in srgb, var(--c) 50%, transparent); }
-.cover h2 { font: 800 100px/1.02 var(--display); letter-spacing: -.01em; text-wrap: balance; }
-.cover .points { margin-top: 38px; list-style: none; display: flex; flex-direction: column; gap: 18px; }
-.cover .points li { position: relative; padding-left: 52px; font: 400 40px/1.25 var(--ui); color: #f1ecff; }
-.cover .points li::before { content: ""; position: absolute; left: 0; top: .3em; width: 26px; height: 26px; border-radius: 7px;
-  background: var(--c); transform: rotate(45deg); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 70%, transparent); }
-.cover .sub { margin-top: 30px; font: 400 46px/1.3 var(--ui); color: #e6e0ff; }
-.cover .chips { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 16px; max-width: 720px; }
-.cover .chip { padding: 13px 28px; border-radius: 99px; font: 600 36px var(--ui);
-  background: rgba(255,255,255,.07); border: 2px solid color-mix(in srgb, var(--c) 70%, transparent); }
-.cover .chip:first-child { background: var(--c); color: #170a26; border-color: transparent; }
-.cover .polas { position: absolute; right: 56px; top: 56px; width: 660px; height: 790px; }
-.cover .pola { position: absolute; width: 450px; height: 530px; padding: 20px 20px 76px; background: #fbf7ef; border-radius: 10px;
-  box-shadow: 0 30px 60px -10px rgba(0,0,0,.6); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
-.cover .pola img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; background: #ddd; }
-.cover .pola.ph span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 4px; font-size: 120px;
-  background: var(--tapis), color-mix(in srgb, var(--c) 75%, #1f0b36); }
-.cover .pola:nth-child(1) { left: 0;   top: 230px; transform: rotate(-9deg); }
-.cover .pola:nth-child(2) { left: 190px; top: 0;   transform: rotate(7deg); }
-.cover .pola:nth-child(3) { left: 120px; top: 250px; transform: rotate(-1deg); }
-.node.active .cover .pola:nth-child(1) { transform: rotate(-13deg) translate(-20px, 10px); }
-.node.active .cover .pola:nth-child(2) { transform: rotate(10deg) translate(20px, -10px); }
-.cover .go { display: none; }
+/* cover page: a sawdust carpet runner (title + keywords) laid beside the chapter photo */
+.page.cover { background: radial-gradient(75% 75% at 70% 45%, #2a1650, #0d0618); }
+.cover .hero { position: absolute; top: 0; bottom: 0; left: 610px; right: 0; overflow: hidden; }
+.cover .hero img { width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 50%; }
+.node.active .cover .hero img { animation: kenburns 14s ease-out forwards; }
+.cover .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(13,6,24,.55), transparent 22%), linear-gradient(0deg, rgba(13,6,24,.35), transparent 30%); }
+.cover .hero.svg img { object-fit: contain; padding: 30px 30px 30px 110px; }
+.cover .hero.svg::after { display: none; }
+.cover .hero.none { background: var(--tapis), radial-gradient(90% 90% at 50% 40%, color-mix(in srgb, var(--c) 60%, #170a26), color-mix(in srgb, var(--c) 20%, #0c0616)); }
+.cover .runner { position: absolute; left: 0; top: 0; width: 690px; height: 100%;
+  background: radial-gradient(120% 70% at 30% 20%, color-mix(in srgb, var(--c) 58%, #1a0a2c), color-mix(in srgb, var(--c) 30%, #10061c));
+  box-shadow: 30px 0 60px -10px rgba(0,0,0,.6); }
+.cover .rframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover .rin { position: absolute; inset: 104px 108px 104px 112px; display: flex; flex-direction: column; justify-content: center; }
+.cover .medal { position: relative; flex: none; width: 160px; height: 160px; margin: 0 0 22px -14px; }
+.cover .medal svg { width: 100%; height: 100%; }
+.cover .medal b { position: absolute; inset: 0; display: grid; place-items: center; font: 800 64px/1 var(--display); color: var(--gold-hi); }
+.cover .who { margin-bottom: 18px; font: 500 36px/1.2 var(--ui); color: var(--incense); }
+.cover .who .theme { font: italic 600 40px var(--display); color: var(--gold-hi); }
+.cover .who .flags { display: flex; flex-direction: column; gap: 10px; }
+.cover .who .flags span { display: flex; align-items: center; gap: 16px; font-weight: 600; }
+.cover .who .flag { height: 38px; border-radius: 5px; vertical-align: 0; }
+.cover h2 { font: 800 78px/1.02 var(--display); letter-spacing: -.01em; text-wrap: balance; color: #fff;
+  text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+.cover h2.long { font-size: 58px; line-height: 1.05; }
+.cover .keys { margin-top: 30px; list-style: none; display: flex; flex-direction: column; gap: 10px; font: 500 34px/1.25 var(--ui); color: var(--incense); }
+.cover .keys li { display: flex; align-items: center; gap: 22px; }
+.cover .keys li::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--gold); transform: rotate(45deg);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 50%, transparent); }
 
 /* text page */
 .page.textpage { display: none; }
@@ -284,7 +280,7 @@ body.overview #embers { opacity: 1; }
 .listpage.small li { font-size: 30px; }
 
 /* progress dots: inside the book, only on the cover */
-.dots { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; gap: 14px; opacity: 0; transition: opacity .5s; z-index: 7; }
+.dots { position: absolute; left: 1080px; bottom: 44px; transform: translateX(-50%); display: flex; gap: 14px; opacity: 0; transition: opacity .5s; z-index: 7; }
 .node.active.on-cover .dots { opacity: 1; }
 .dots i { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.25); transition: all .4s; }
 .dots i.on { background: var(--c); width: 54px; border-radius: 10px; box-shadow: 0 0 16px var(--c); }

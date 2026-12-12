@@ -105,6 +105,28 @@
     return o + "</svg>";
   }
 
+  // chapter cover: the carpet runner's stencilled frame and its petal medallion
+  const RW = 690, RH = 900;
+  function runnerSVG(i) {
+    const e = 40;
+    let o = `<svg class="rframe" viewBox="0 0 ${RW} ${RH}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><pattern id="rgrain${i}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.4" fill="#fff" opacity=".09"/><circle cx="11" cy="10" r="1.1" fill="#000" opacity=".28"/><circle cx="7" cy="14" r="1" fill="#fff" opacity=".06"/></pattern></defs>
+      <rect width="${RW}" height="${RH}" fill="url(#rgrain${i})"/>
+      <rect x="${e}" y="${e}" width="${RW - 2 * e}" height="${RH - 2 * e}" rx="14" fill="none" stroke="${GOLD}" stroke-width="34"/>
+      <rect x="${e + 30}" y="${e + 30}" width="${RW - 2 * e - 60}" height="${RH - 2 * e - 60}" rx="8" fill="none" stroke="${CRIMSON}" stroke-width="8"/>
+      <rect x="${e + 46}" y="${e + 46}" width="${RW - 2 * e - 92}" height="${RH - 2 * e - 92}" rx="6" fill="none" stroke="${INCENSE}" stroke-width="7" stroke-dasharray="0 26" stroke-linecap="round" opacity=".7"/>`;
+    const step = 64;
+    for (let x = e + 52; x <= RW - e - 40; x += step) for (const y of [e, RH - e]) o += `<polygon points="${x},${y - 12} ${x + 12},${y} ${x},${y + 12} ${x - 12},${y}" fill="${VIOLET}"/><circle cx="${x + step / 2}" cy="${y}" r="5" fill="${CRIMSON}"/>`;
+    for (let y = e + 52; y <= RH - e - 40; y += step) for (const x of [e, RW - e]) o += `<polygon points="${x},${y - 12} ${x + 12},${y} ${x},${y + 12} ${x - 12},${y}" fill="${VIOLET}"/><circle cx="${x}" cy="${y + step / 2}" r="5" fill="${CRIMSON}"/>`;
+    return o + "</svg>";
+  }
+  function medalSVG(i) {
+    let o = `<svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+    for (let k = 0; k < 12; k++) o += `<ellipse cx="0" cy="-70" rx="15" ry="28" style="fill:${k % 2 ? GOLD : "var(--c)"}" transform="rotate(${k * 30})"/>`;
+    for (let k = 0; k < 24; k++) o += `<circle cx="0" cy="-44" r="3.2" fill="${INCENSE}" transform="rotate(${k * 15})"/>`;
+    return o + `<circle r="36" fill="#140822" stroke="${GOLD}" stroke-width="4"/></svg>`;
+  }
+
   const title = h("div", "title-card");
   title.style.width = TITLE_W + "px"; title.style.height = TITLE_H + "px";
   const route = D.route || [];
@@ -144,19 +166,10 @@
     el.style.setProperty("--c", n.color);
     el.dataset.i = i;
 
-    // the animated map (type "zoom") and the YouTube page show their still image (poster) on the cover
-    const photos = n.pages.map((p) => (p.type === "image" ? p.src : p.type === "zoom" || p.type === "youtube" ? p.poster : null)).filter(isReady);
-    const posters = n.pages.filter((p) => p.type === "video" && isReady(p.src) && isReady(p.poster)).map((p) => p.poster);
-    // covers prefer real photos; drawn SVGs (maps, illustrations) only fill the back of the stack
-    const real = [...photos.filter((s) => !/\.svg$/i.test(s)), ...posters].slice(0, 3);
-    const thumbs = [...photos.filter((s) => /\.svg$/i.test(s)).slice(0, 3 - real.length), ...real];
-    // fewer than 3 images: fill the back of the stack with carpet-pattern polas (no repeated photo)
-    const polas = [0, 1, 2].map((k) => {
-      const t = thumbs[k - (3 - thumbs.length)];
-      return t ? `<div class="pola"><img src="${esc(t)}" alt="" loading="lazy" decoding="async"></div>`
-               : `<div class="pola ph"><span>${n.emoji}</span></div>`;
-    }).join("");
-
+    // cover hero: the chapter's first real photo (or video poster); a drawn map or
+    // illustration only when the chapter has no photo; none -> sawdust pattern
+    const imgs = n.pages.map((p) => (p.type === "image" ? p.src : p.type === "zoom" || p.type === "youtube" ? p.poster : null)).filter(isReady);
+    const hero = imgs.find((s) => !/\.svg$/i.test(s)) || imgs[0] || "";
     el.innerHTML = `
       <div class="halo"></div>
       <div class="label">${n.emoji} ${rich(n.title)}</div>
@@ -166,19 +179,22 @@
       <div class="dots"></div>`;
     const book = $(".book", el);
 
-    // page 0 = cover
+    // page 0 = cover: a sawdust carpet runner (title, keywords) laid beside the photo
     const cover = h("div", "page cover show");
+    const who = flagCodes(n.kicker).length
+      ? `<span class="flags">${flagCodes(n.kicker).filter((c) => FLAGS[c]).map((c) => `<span><img class="flag" src="${FLAGS[c]}" alt="">${FLAG_NAMES[c]}</span>`).join("")}</span>`
+      : `<span class="theme">${rich(n.kicker)}</span>`;
     cover.innerHTML = `
-      <div class="txt">
-        <div class="kicker">${rich(n.kicker)}</div>
-        <div class="emoji">${n.emoji}${n.mark ? `<span class="mark">${rich(n.mark)}</span>` : ""}</div>
-        <h2>${rich(n.title)}</h2>
-        ${n.subtitle ? `<div class="sub">${rich(n.subtitle)}</div>` : ""}
-        ${n.points ? `<ul class="points">${n.points.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>` : ""}
-        ${n.chips ? `<div class="chips">${n.chips.map((c) => `<span class="chip">${rich(c)}</span>`).join("")}</div>` : ""}
-      </div>
-      <div class="polas">${polas}</div>
-      <div class="go">Tourner la page →</div>`;
+      <div class="hero${hero ? (/\.svg$/i.test(hero) ? " svg" : "") : " none"}">${hero ? `<img src="${esc(hero)}" alt="" loading="lazy" decoding="async">` : ""}</div>
+      <div class="runner">
+        ${runnerSVG(i)}
+        <div class="rin">
+          <div class="medal">${medalSVG(i)}<b>${i + 1}</b></div>
+          <div class="who">${who}</div>
+          <h2${n.title.length > 30 ? ' class="long"' : ""}>${rich(n.title)}</h2>
+          ${n.chips ? `<ul class="keys">${n.chips.map((c) => `<li>${rich(c)}</li>`).join("")}</ul>` : ""}
+        </div>
+      </div>`;
     book.appendChild(cover);
 
     const total = n.pages.length;

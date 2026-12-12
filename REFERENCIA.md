@@ -95,6 +95,18 @@ Es un reproductor de YouTube incrustado, nunca descargado, con estos campos: `id
   - La animación arranca en `enterPage` (0,9 s de espera y 5,2 s de zoom) y se reinicia cada vez que se entra en la página. Con «reducir movimiento» se muestra directamente el final.
 - **`flag: "hn"` o `"sv"`:** en una página `image` o `youtube`, muestra arriba a la izquierda la bandera y el nombre del país de esa foto.
 
+### 4e. Portadas de capítulo propias (ya no las del parcours)
+
+La portada ya no copia la del parcours, que tenía texto a la izquierda, chips en cápsulas, polaroids y emoji.
+- **Foto:** la foto principal del capítulo ocupa la derecha a sangre. Es la primera foto real o el póster del vídeo; si el capítulo no tiene fotos, se usa el mapa o la ilustración; sin ninguna imagen, un fondo de alfombra.
+- **Alfombra:** a la izquierda va una franja como una alfombra de aserrín, del color del capítulo. Tiene un borde de rombos morados y puntos carmesí, una línea carmesí y otra de puntos blancos (`runnerSVG`).
+- **Medallón:** dentro de la franja hay un medallón de pétalos con el número del capítulo (`medalSVG`).
+- **Texto:**
+  - las banderas con el nombre del país (capítulos de un país) o el tema en cursiva (capítulos generales);
+  - el título;
+  - las palabras clave (`chips`) en lista, con rombos dorados.
+- Los títulos de más de 30 caracteres usan un tamaño menor.
+
 ## 5. Cómo se desplegaba el parcours
 
 Comprobado con la CLI de Netlify (`netlify api listSites` y `listSiteDeploys`):
