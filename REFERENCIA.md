@@ -97,15 +97,16 @@ Es un reproductor de YouTube incrustado, nunca descargado, con estos campos: `id
 
 ### 4e. Portadas de capítulo propias (ya no las del parcours)
 
-La portada ya no copia la del parcours, que tenía texto a la izquierda, chips en cápsulas, polaroids y emoji.
-- **Foto:** la foto principal del capítulo ocupa la derecha a sangre. Es la primera foto real o el póster del vídeo; si el capítulo no tiene fotos, se usa el mapa o la ilustración; sin ninguna imagen, un fondo de alfombra.
-- **Alfombra:** a la izquierda va una franja como una alfombra de aserrín, del color del capítulo. Tiene un borde de rombos morados y puntos carmesí, una línea carmesí y otra de puntos blancos (`runnerSVG`).
-- **Medallón:** dentro de la franja hay un medallón de pétalos con el número del capítulo (`medalSVG`).
-- **Texto:**
+La portada ya no copia la del parcours, que tenía texto a la izquierda, chips en cápsulas, polaroids y emoji. Tampoco repite ninguna foto del capítulo.
+- **Imagen de fondo:** cada portada es una alfombra de aserrín dibujada, `media/portada-<id>.svg`, generada por `tools/generar-portadas.py` con el color del capítulo.
+  - Tiene el mismo borde que la portada principal.
+  - A la derecha lleva un medallón de pétalos con un motivo propio: los dos países, el cordero de 1963, la calle con tapis, el molde, el IHS, las andas con cucuruchos, los peces y panes, la paloma con el corazón y el libro.
+- **Texto en HTML encima, a la izquierda:**
   - las banderas con el nombre del país (capítulos de un país) o el tema en cursiva (capítulos generales);
   - el título;
   - las palabras clave (`chips`) en lista, con rombos dorados.
-- Los títulos de más de 30 caracteres usan un tamaño menor.
+- **Si falta `portada-<id>.svg`**, se usa la versión anterior: franja de alfombra (`runnerSVG`, `medalSVG`) y la primera foto del capítulo a la derecha.
+- Para cambiar un motivo, se edita su función en `tools/generar-portadas.py`; luego se ejecutan ese script y `tools/procesar-medios.py`.
 
 ## 5. Cómo se desplegaba el parcours
 

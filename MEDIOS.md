@@ -40,6 +40,7 @@ Fotos de Wikimedia Commons, solo con licencia que lo permite (CC0, CC BY o CC BY
 
 | Nodo | Archivo | Qué es | Autor y licencia | Fuente |
 |---|---|---|---|---|
+| Todas las portadas | `portada-<id>.svg` (9) | Alfombra dibujada con el motivo de cada capítulo; no repite ninguna foto | Creadas para esta presentación (las siluetas de los países, de Natural Earth) | `tools/generar-portadas.py` |
 | 1. Nos deux pays | `zoom-a.svg`, `zoom-m.svg`, `zoom-b.svg`, `zoom-hn.svg`, `zoom-sv.svg` | Mapa animado: América, luego Centroamérica, luego Honduras y El Salvador con sus banderas | Creado para esta presentación (Natural Earth, dominio público) | `tools/generar-mapa-zoom.py` |
 | 1. Nos deux pays | `carte-pays.svg` | Imagen fija del mapa (polaroid de la portada) | Creado para esta presentación (Natural Earth) | `tools/generar-mapas.py` |
 | 2. L'origine | `comayagua-cathedrale.webp` | Catedral de Comayagua (bandera HN), sin decoración navideña | Montebrujo1, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:CATEDRAL_DE_COMAYAGUA_circa_2008.JPG |

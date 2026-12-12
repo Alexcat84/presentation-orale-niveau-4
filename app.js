@@ -170,6 +170,8 @@
     // illustration only when the chapter has no photo; none -> sawdust pattern
     const imgs = n.pages.map((p) => (p.type === "image" ? p.src : p.type === "zoom" || p.type === "youtube" ? p.poster : null)).filter(isReady);
     const hero = imgs.find((s) => !/\.svg$/i.test(s)) || imgs[0] || "";
+    // a drawn carpet cover (tools/generar-portadas.py) wins: its motif is not shown anywhere else
+    const art = isReady(`media/portada-${n.id}.svg`) ? `media/portada-${n.id}.svg` : "";
     el.innerHTML = `
       <div class="halo"></div>
       <div class="label">${n.emoji} ${rich(n.title)}</div>
@@ -185,9 +187,10 @@
       ? `<span class="flags">${flagCodes(n.kicker).filter((c) => FLAGS[c]).map((c) => `<span><img class="flag" src="${FLAGS[c]}" alt="">${FLAG_NAMES[c]}</span>`).join("")}</span>`
       : `<span class="theme">${rich(n.kicker)}</span>`;
     cover.innerHTML = `
-      <div class="hero${hero ? (/\.svg$/i.test(hero) ? " svg" : "") : " none"}">${hero ? `<img src="${esc(hero)}" alt="" loading="lazy" decoding="async">` : ""}</div>
-      <div class="runner">
-        ${runnerSVG(i)}
+      ${art ? `<img class="art" src="${esc(art)}" alt="" decoding="async">`
+        : `<div class="hero${hero ? (/\.svg$/i.test(hero) ? " svg" : "") : " none"}">${hero ? `<img src="${esc(hero)}" alt="" loading="lazy" decoding="async">` : ""}</div>`}
+      <div class="runner${art ? " on-art" : ""}">
+        ${art ? "" : runnerSVG(i)}
         <div class="rin">
           <div class="medal">${medalSVG(i)}<b>${i + 1}</b></div>
           <div class="who">${who}</div>
