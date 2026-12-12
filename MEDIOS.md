@@ -42,7 +42,7 @@ Fotos de Wikimedia Commons, solo con licencia que lo permite (CC0, CC BY o CC BY
 |---|---|---|---|---|
 | 1. Nos deux pays | `zoom-a.svg`, `zoom-m.svg`, `zoom-b.svg`, `zoom-hn.svg`, `zoom-sv.svg` | Mapa animado: América, luego Centroamérica, luego Honduras y El Salvador con sus banderas | Creado para esta presentación (Natural Earth, dominio público) | `tools/generar-mapa-zoom.py` |
 | 1. Nos deux pays | `carte-pays.svg` | Imagen fija del mapa (polaroid de la portada) | Creado para esta presentación (Natural Earth) | `tools/generar-mapas.py` |
-| 2. L'origine | `comayagua-cathedrale.webp` | Catedral de Comayagua (bandera HN) | Einkimadu, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:La_Catedral_de_Comaygua_en_2018.jpg |
+| 2. L'origine | `comayagua-cathedrale.webp` | Catedral de Comayagua (bandera HN), sin decoración navideña | Montebrujo1, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:CATEDRAL_DE_COMAYAGUA_circa_2008.JPG |
 | 2. L'origine | `sonsonate-cathedrale.webp` | Catedral de Sonsonate (bandera SV) | Xnia, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:CATEDRAL_DE_SONSONATE.JPG |
 | 3. Quand et où ? | `carte-villes.svg` | Mapa con Comayagua y Sonsonate | Creado para esta presentación (Natural Earth) | `tools/generar-mapas.py` |
 | 3. Quand et où ? | `comayagua-rue.webp` | Calle de Comayagua con alfombras (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Saw_dust_Carpet_Comayagua_Honduras_(2).jpg |

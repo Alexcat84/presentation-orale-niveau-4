@@ -1,6 +1,6 @@
 /* Generado por tools/procesar-medios.py: no editar a mano.
    Medios que existen en media/. Los que faltan se muestran como placeholder. */
-window.MEDIA_VERSION = "903fdc385e";
+window.MEDIA_VERSION = "8895e0e893";
 window.MEDIA_READY = [
   "media/carte-pays.svg",
   "media/carte-villes.svg",

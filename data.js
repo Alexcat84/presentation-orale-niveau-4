@@ -112,7 +112,7 @@ window.PRESENTATION = {
       speaker: "Alexis",
       chips: ["Vendredi saint", "Samedi saint", "Dimanche des Rameaux"],
       script:
-        "Le Vendredi saint, c’est le jour le plus important : tout le monde participe à la procession. Ensuite, il y a le Samedi saint : chez nous, on l’appelle « Sábado de Gloria ». C’est un jour plus calme. Le soir, on célèbre la veillée pascale avec des bougies. Il y a aussi le dimanche des Rameaux : ce jour-là, tout le monde sort avec des rameaux. Maintenant, regardez : voici la procession du Vendredi saint à Izalco, au Salvador. Elle sort de l’église et elle passe sur les tapis. (Vidéo : 1 min 10 s.)",
+        "Le Vendredi saint, c’est le jour le plus important : tout le monde sort dans la rue. Ensuite, il y a le Samedi saint : chez nous, on l’appelle « Sábado de Gloria ». C’est un jour plus calme. Le soir, on célèbre la veillée pascale avec des bougies. Il y a aussi le dimanche des Rameaux : ce jour-là, tout le monde sort avec des rameaux. Maintenant, regardez : voici le Vendredi saint à Izalco, au Salvador : le cortège sort de l’église et il passe sur les tapis. (Vidéo : 1 min 10 s.)",
       links: [
         { text: "YouTube : Procession du Santo Entierro à Izalco (Sonsonate)", href: "https://www.youtube.com/watch?v=FknAaZPFKSU" },
         { text: "YouTube : Miércoles Santo à Sonsonate (2024)", href: "https://www.youtube.com/watch?v=Xa-sT6O0StM" }
@@ -127,17 +127,16 @@ window.PRESENTATION = {
       id: "participants",
       emoji: "👥",
       kicker: "Communauté",
-      title: "Les participants",
+      title: "Les participants, les activités et les vêtements",
       color: "#4fb3bf",
       speaker: "Alexis",
-      chips: ["Familles", "Jeunes", "Bénévoles", "Visiteurs"],
+      chips: ["Familles et bénévoles", "Activités", "Cucuruchos", "Violet"],
       script:
-        "Les familles, les jeunes et les bénévoles participent. Les gens de la communauté fabriquent les tapis dans les rues, même les enfants. Pendant la procession, des hommes portent les statues sur leurs épaules. Ils portent une tunique violette ou rouge. Les croyants suivent la procession et les visiteurs admirent les tapis. Les tapis sont des décorations temporaires qui demandent beaucoup de travail.",
+        "Les familles, les jeunes et les bénévoles participent. Il y a beaucoup d’activités : la fabrication des tapis pendant la nuit, la messe, le chemin de croix et le grand cortège du Vendredi saint. Les hommes qui portent les statues s’appellent les « cucuruchos ». Ils portent une longue tunique et un tissu sur la tête. À Comayagua, la tunique est rouge et blanche ; au Salvador, elle est souvent violette. Le violet est la couleur de la pénitence. Les visiteurs admirent les tapis : ce sont des décorations temporaires qui demandent beaucoup de travail.",
       pages: [
-        { type: "image", src: "media/familles-tapis.webp", caption: "Les familles fabriquent les tapis, même les enfants", placeholder: "Les familles fabriquent les tapis" },
-        { type: "image", src: "media/procession-violette.webp", caption: "Des hommes portent la statue sur leurs épaules", placeholder: "Des hommes portent la statue" },
-        { type: "image", src: "media/comayagua-procession.webp", flag: "hn", caption: "La procession à Comayagua", placeholder: "La procession à Comayagua" },
-        { type: "image", src: "media/izalco-procession.webp", flag: "sv", caption: "La procession à Izalco (Sonsonate)", placeholder: "La procession à Izalco" }
+        { type: "image", src: "media/fabrication-remplir.webp", caption: "Les jeunes et les bénévoles fabriquent les tapis", placeholder: "Les jeunes et les bénévoles fabriquent les tapis" },
+        { type: "image", src: "media/procession-violette.webp", caption: "Les cucuruchos en violet", placeholder: "Les cucuruchos en violet" },
+        { type: "image", src: "media/comayagua-procession.webp", flag: "hn", caption: "Les cucuruchos à Comayagua, en rouge et blanc", placeholder: "Les cucuruchos à Comayagua" }
       ]
     },
     {
@@ -168,9 +167,8 @@ window.PRESENTATION = {
       script:
         "Cette tradition représente la foi des croyants et le respect. Elle montre aussi la solidarité, le travail en équipe et la créativité. Elle est importante parce qu’elle rassemble les familles et les communautés. Les enfants apprennent les traditions de leurs parents et de leurs grands-parents.",
       pages: [
-        { type: "image", src: "media/procession-foi.webp", caption: "La foi des croyants", placeholder: "La foi des croyants pendant la procession" },
-        { type: "image", src: "media/san-salvador-tapis.webp", flag: "sv", caption: "Un long tapis à San Salvador", placeholder: "Un long tapis dans une rue" },
-        { type: "image", src: "media/comayagua-procession-2.webp", flag: "hn", caption: "La procession à Comayagua", placeholder: "La procession à Comayagua" }
+        { type: "image", src: "media/familles-tapis.webp", caption: "Toute la famille travaille ensemble, même les enfants", placeholder: "Toute la famille travaille ensemble" },
+        { type: "image", src: "media/san-salvador-tapis.webp", flag: "sv", caption: "Un long tapis à San Salvador", placeholder: "Un long tapis dans une rue" }
       ]
     },
     {
@@ -203,7 +201,7 @@ window.PRESENTATION = {
           small: true,
           items: [
             { text: "Photos de Comayagua (tapis et processions) : LeRoc, CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/Category:Holy_Week_in_Comayagua" },
-            { text: "Cathédrale de Comayagua : Einkimadu, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:La_Catedral_de_Comaygua_en_2018.jpg" },
+            { text: "Cathédrale de Comayagua : Montebrujo1, CC BY-SA 4.0 (photo recadrée)", href: "https://commons.wikimedia.org/wiki/File:CATEDRAL_DE_COMAYAGUA_circa_2008.JPG" },
             { text: "Cathédrale de Sonsonate : Xnia, CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:CATEDRAL_DE_SONSONATE.JPG" },
             { text: "Semaine sainte à Sonsonate : Tatiana Flores de Constante, CC BY 4.0", href: "https://commons.wikimedia.org/wiki/File:20230403_Jes%C3%BAs_Nazareno_Sonsonate.jpg" },
             { text: "Procession à Izalco : Aherrera1996, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_de_Semana_Santa_en_Izalco.jpg" },
