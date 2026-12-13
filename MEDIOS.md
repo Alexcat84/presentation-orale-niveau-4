@@ -41,21 +41,20 @@ Fotos de Wikimedia Commons, solo con licencia que lo permite (CC0, CC BY o CC BY
 | Nodo | Archivo | Qué es | Autor y licencia | Fuente |
 |---|---|---|---|---|
 | Todas las portadas | `portada-<id>.svg` (9) | Alfombra dibujada con el motivo de cada capítulo; no repite ninguna foto | Creadas para esta presentación (las siluetas de los países, de Natural Earth) | `tools/generar-portadas.py` |
-| 1. Nos deux pays | `zoom-a.svg`, `zoom-m.svg`, `zoom-b.svg`, `zoom-hn.svg`, `zoom-sv.svg` | Mapa animado: América, luego Centroamérica, luego Honduras y El Salvador con sus banderas | Creado para esta presentación (Natural Earth, dominio público) | `tools/generar-mapa-zoom.py` |
+| 1. Nos deux pays | `zoom-a.svg`, `zoom-m.svg`, `zoom-b.svg`, `zoom-hn.svg`, `zoom-sv.svg`, `zoom-villes.svg` | Mapa animado: América, luego Centroamérica, luego Honduras y El Salvador con sus banderas y, al final, Comayagua y Sonsonate | Creado para esta presentación (Natural Earth, dominio público) | `tools/generar-mapa-zoom.py` |
 | 1. Nos deux pays | `carte-pays.svg` | Imagen fija del mapa (polaroid de la portada) | Creado para esta presentación (Natural Earth) | `tools/generar-mapas.py` |
 | 2. L'origine | `comayagua-cathedrale.webp` | Catedral de Comayagua (bandera HN), sin decoración navideña | Montebrujo1, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:CATEDRAL_DE_COMAYAGUA_circa_2008.JPG |
 | 2. L'origine | `sonsonate-cathedrale.webp` | Catedral de Sonsonate (bandera SV) | Xnia, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:CATEDRAL_DE_SONSONATE.JPG |
-| 3. Quand et où ? | `carte-villes.svg` | Mapa con Comayagua y Sonsonate | Creado para esta presentación (Natural Earth) | `tools/generar-mapas.py` |
 | 3. Quand et où ? | `comayagua-rue.webp` | Calle de Comayagua con alfombras (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Saw_dust_Carpet_Comayagua_Honduras_(2).jpg |
 | 3. Quand et où ? | `sonsonate-nazareno.webp` | Jesús Nazareno en Sonsonate (SV) | Tatiana Flores de Constante, CC BY 4.0 | https://commons.wikimedia.org/wiki/File:20230403_Jes%C3%BAs_Nazareno_Sonsonate.jpg |
-| 5. Les grands jours | `semaine-sainte-jours.svg` | Ilustración: Viernes Santo, Sábado de Gloria y Domingo de Ramos | Creada para esta presentación | `tools/generar-ilustraciones.py` |
 | 6. Les participants | `comayagua-pochoirs.webp` | Jóvenes rellenan una alfombra con moldes en Comayagua (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Saw_dust_carpet_Comayagua_Honduras_(1).jpg |
 | 6. Les participants | `comayagua-procession.webp` | Cucuruchos en rojo y blanco, Comayagua (HN) | LeRoc, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Holy_Week_procession_Comayagua_Honduras_(1).jpg |
 | 5. Les grands jours | `izalco-procession.webp` | Procesión en Izalco: solo como póster del vídeo | Aherrera1996, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Procesi%C3%B3n_de_Semana_Santa_en_Izalco.jpg |
-| 7. Les repas | `semaine-sainte-table.svg` | Ilustración: pescado forrado sí, carne no, alcohol no | Creada para esta presentación | `tools/generar-ilustraciones.py` |
 | 8. Valeurs | `san-salvador-tapis.webp` | Alfombra larga, barrio San Jacinto (SV) | PatriciaTT, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Alfombra_de_Semana_Santa_en_el_barrio_de_San_Jacinto.JPG |
 
 Retiradas: `comayagua-remplir.webp` y `santa-tecla-tapis.webp` (sustituidas por vuestras imágenes), `procession-foi.webp` y `comayagua-procession-2.webp` (revisión de repeticiones). También se quitó el hueco del timelapse de la mini alfombra. `comayagua-pochoirs.webp` volvió en «Les participants», para que ninguna foto se repita entre nodos.
+
+Ya no se muestran, pero los archivos siguen en `media/`: `carte-villes.svg` (las dos ciudades están ahora al final del mapa animado), `semaine-sainte-jours.svg` y `semaine-sainte-table.svg` (lo dicen ya las viñetas de la portada).
 
 Notas:
 - Las fotos de Comayagua de LeRoc son de 2004 y pequeñas (unos 380×560 px). Se ven algo suaves a pantalla completa. Si conseguís fotos propias de Comayagua, sustituidlas: poned el archivo en `media-crudos/comayagua-…/` y procesad.

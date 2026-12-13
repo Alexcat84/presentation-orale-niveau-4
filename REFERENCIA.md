@@ -91,7 +91,7 @@ Es un reproductor de YouTube incrustado, nunca descargado, con estos campos: `id
 - **`type: "zoom"`:** mapa animado del nodo 1, con los campos `poster` (imagen fija para la portada), `caption` y `zoom` (`s`, `sm`, `hn`, `sv`). Los valores los imprime `tools/generar-mapa-zoom.py`.
   - Son cinco capas SVG centradas en Centroamérica: A (América), M (México y el Caribe), B (Centroamérica), HN y SV.
   - `zoomSet(t)` calcula todo con un solo número, el zoom de A (de 1 a `s`). M se dibuja a z/`sm` y B a z/`s`; cada capa aparece cuando ya cubre la página.
-  - Al final entran Honduras y El Salvador desde lados opuestos y luego saltan las banderas.
+  - Al final entran Honduras y El Salvador desde lados opuestos, luego saltan las banderas y, con un fundido corto, aparecen Comayagua y Sonsonate (`zoom-villes.svg`, mismo estilo y posiciones que `carte-villes.svg`).
   - La animación arranca en `enterPage` (0,9 s de espera y 5,2 s de zoom) y se reinicia cada vez que se entra en la página. Con «reducir movimiento» se muestra directamente el final.
 - **`flag: "hn"` o `"sv"`:** en una página `image` o `youtube`, muestra arriba a la izquierda la bandera y el nombre del país de esa foto.
 
@@ -104,7 +104,8 @@ La portada ya no copia la del parcours, que tenía texto a la izquierda, chips e
 - **Texto en HTML encima, a la izquierda:**
   - las banderas con el nombre del país (capítulos de un país) o el tema en cursiva (capítulos generales);
   - el título;
-  - las palabras clave (`chips`) en lista, con rombos dorados.
+  - las viñetas (`bullets`, máximo 5) con rombos del color del capítulo; si un nodo no tiene `bullets`, las palabras clave (`chips`) en lista, con rombos dorados.
+  - Con viñetas, la columna de texto es más ancha (910 px) y el título más pequeño; con 5 viñetas, todo un poco más compacto (`dense`). El medallón está al 80 % y algo más a la derecha (`MPOS`, `MS` en `tools/generar-portadas.py`).
 - **Si falta `portada-<id>.svg`**, se usa la versión anterior: franja de alfombra (`runnerSVG`, `medalSVG`) y la primera foto del capítulo a la derecha.
 - Para cambiar un motivo, se edita su función en `tools/generar-portadas.py`; luego se ejecutan ese script y `tools/procesar-medios.py`.
 

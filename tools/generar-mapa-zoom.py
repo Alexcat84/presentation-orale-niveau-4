@@ -6,6 +6,7 @@
   media/zoom-b.svg    Centroamérica en detalle, Honduras y El Salvador neutros (marco = 160 %)
   media/zoom-hn.svg   Honduras en color + nombre (mismo marco que zoom-b)
   media/zoom-sv.svg   El Salvador en color + nombre (mismo marco que zoom-b)
+  media/zoom-villes.svg  Comayagua y Sonsonate (mismo marco que zoom-b; estilo de carte-villes.svg)
 
 Todas las capas están centradas en el mismo punto (el centro de Centroamérica), así que el
 zoom es una simple escala alrededor del centro de la página. Fondo transparente: el mar es
@@ -157,8 +158,19 @@ def overlay(d, col, lon, lat, name, size):
                        + text(x, y, name, size, "#ffffff", 800, 0.16))
 
 
+def city(lon, lat, name, col, dx, dy, anchor):
+    # mismo estilo y posiciones que media/carte-villes.svg (tools/generar-mapas.py): misma escala
+    x, y = PB(lon, lat)
+    return (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="34" fill="{col}" opacity=".28"/>'
+            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="15" fill="#fff" stroke="{col}" stroke-width="8"/>'
+            f'<text x="{x+dx:.0f}" y="{y+dy:.0f}" font-family="{FONT}" font-size="50" font-weight="800" fill="#fff" '
+            f'text-anchor="{anchor}" stroke="#0d0a24" stroke-width="10" paint-order="stroke">{name}</text>')
+
+
 HN_LAB, SV_LAB = (-86.6, 14.75), (-88.75, 12.72)
-files = {"zoom-a.svg": open_a, "zoom-m.svg": open_m, "zoom-b.svg": open_b,
+files = {"zoom-villes.svg": svg(FW, FH, city(-87.64, 14.46, "Comayagua", "#ffb703", 0, 82, "middle") +
+                                        city(-89.72, 13.72, "Sonsonate", "#ffb703", -30, -48, "end")),
+         "zoom-a.svg": open_a, "zoom-m.svg": open_m, "zoom-b.svg": open_b,
          "zoom-hn.svg": overlay(hn, HN_C, *HN_LAB, "HONDURAS", 62),
          "zoom-sv.svg": overlay(sv, SV_C, *SV_LAB, "EL SALVADOR", 46)}
 for name, s in files.items():

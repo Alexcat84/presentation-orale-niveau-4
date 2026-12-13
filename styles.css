@@ -240,6 +240,22 @@ body.overview #embers { opacity: 1; }
 .cover .keys li { display: flex; align-items: center; gap: 22px; }
 .cover .keys li::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--gold); transform: rotate(45deg);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 50%, transparent); }
+/* "bullets" on a cover: the list replaces the keywords (wider text column, smaller title) */
+.cover .runner.on-art.has-bul { width: 910px; }
+.cover .runner.on-art.has-bul .rin { inset: 96px 40px 134px 128px; }   /* bottom: stays above the page dots */
+.cover .runner.on-art.has-bul h2 { font-size: 76px; }
+.cover .runner.on-art.has-bul h2.long { font-size: 62px; }
+.cover .runner.has-bul .who .flags { flex-direction: row; gap: 34px; }
+.cover .bul { margin-top: 30px; list-style: none; display: flex; flex-direction: column; gap: 16px;
+  font: 600 37px/1.2 var(--ui); color: #fff; text-shadow: 0 2px 12px rgba(10,4,20,.75); }
+.cover .bul li { display: flex; align-items: flex-start; gap: 22px; }
+.cover .bul li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: calc(.6em - 9px); background: var(--c);
+  transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 0 3px rgba(246,239,226,.9), 0 0 16px var(--c); }
+.cover .bul .nw { white-space: nowrap; }
+/* five bullets: a little tighter so everything fits above the dots */
+.cover .runner.on-art.has-bul.dense h2 { font-size: 66px; }
+.cover .runner.has-bul.dense .who { margin-bottom: 16px; }
+.cover .runner.has-bul.dense .bul { margin-top: 24px; gap: 12px; font-size: 35px; }
 
 /* text page */
 .page.textpage { display: none; }
@@ -367,6 +383,9 @@ body.ui-pin #brand, body.ui-pin #progress, body.ui-pin #tools { opacity: 1; poin
 .zmap .zflag { position: absolute; width: 132px; height: auto; transform: translate(-50%, -50%) scale(0); opacity: 0; border-radius: 10px;
   box-shadow: 0 0 0 4px #fff, 0 16px 40px rgba(0,0,0,.6); transition: transform .55s cubic-bezier(.3,1.6,.5,1), opacity .3s; }
 .zmap .zflag.on { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+/* the two cities, after the flags (final frame of layer B, scale 1) */
+.zmap .zv { position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; opacity: 0; pointer-events: none; transition: opacity .7s ease-out; }
+.zmap .zv.on { opacity: 1; }
 
 /* country of a photo (field "flag" of a page) */
 .page .pflag { position: absolute; top: 56px; left: 56px; z-index: 5; display: flex; align-items: center; gap: 18px;
@@ -375,4 +394,5 @@ body.ui-pin #brand, body.ui-pin #progress, body.ui-pin #tools { opacity: 1; poin
 .page .pflag .flag { height: 44px; border-radius: 6px; vertical-align: 0; }
 @media (prefers-reduced-motion: reduce) {
   .zmap .zring { animation: none; }
+  .zmap .zflag, .zmap .zv { transition: none; }
 }

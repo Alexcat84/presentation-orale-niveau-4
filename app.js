@@ -181,7 +181,10 @@
       <div class="dots"></div>`;
     const book = $(".book", el);
 
-    // page 0 = cover: a sawdust carpet runner (title, keywords) laid beside the photo
+    // a hyphenated word ("Jésus-Christ") never breaks at the end of a line
+    const nobreak = (t) => t.replace(/([\p{L}’]+-[\p{L}]+)/gu, '<span class="nw">$1</span>');
+    // page 0 = cover: a sawdust carpet runner (title, keywords) laid beside the photo;
+    // "bullets" (if any) replace the keywords: a short readable list (5 at most)
     const cover = h("div", "page cover show");
     const who = flagCodes(n.kicker).length
       ? `<span class="flags">${flagCodes(n.kicker).filter((c) => FLAGS[c]).map((c) => `<span><img class="flag" src="${FLAGS[c]}" alt="">${FLAG_NAMES[c]}</span>`).join("")}</span>`
@@ -189,13 +192,14 @@
     cover.innerHTML = `
       ${art ? `<img class="art" src="${esc(art)}" alt="" decoding="async">`
         : `<div class="hero${hero ? (/\.svg$/i.test(hero) ? " svg" : "") : " none"}">${hero ? `<img src="${esc(hero)}" alt="" loading="lazy" decoding="async">` : ""}</div>`}
-      <div class="runner${art ? " on-art" : ""}">
+      <div class="runner${art ? " on-art" : ""}${n.bullets ? " has-bul" + (n.bullets.length > 4 ? " dense" : "") : ""}">
         ${art ? "" : runnerSVG(i)}
         <div class="rin">
           <div class="medal">${medalSVG(i)}<b>${i + 1}</b></div>
           <div class="who">${who}</div>
           <h2${n.title.length > 30 ? ' class="long"' : ""}>${rich(n.title)}</h2>
-          ${n.chips ? `<ul class="keys">${n.chips.map((c) => `<li>${rich(c)}</li>`).join("")}</ul>` : ""}
+          ${n.bullets ? `<ul class="bul">${n.bullets.map((b) => `<li><span>${nobreak(rich(b))}</span></li>`).join("")}</ul>`
+            : n.chips ? `<ul class="keys">${n.chips.map((c) => `<li>${rich(c)}</li>`).join("")}</ul>` : ""}
         </div>
       </div>`;
     book.appendChild(cover);
@@ -214,6 +218,7 @@
         const L = (k) => `<img class="zl z-${k}" data-src="media/zoom-${k}.svg" alt="" decoding="async">`;
         pg.innerHTML = `
           <div class="zmap" data-s="${+z.s || 1}" data-sm="${+z.sm || 1}">${L("a")}${L("m")}${L("b")}${L("hn")}${L("sv")}
+            <img class="zv" data-src="media/zoom-villes.svg" alt="" decoding="async">
             <div class="zring"></div>
             ${["hn", "sv"].map((c) => (z[c] ? `<img class="zflag zf-${c}" src="${FLAGS[c]}" alt="${c.toUpperCase()}" style="left:${z[c][0]}%;top:${z[c][1]}%">` : "")).join("")}
           </div>${cap}`;   // starting state (the Americas) comes from the CSS
@@ -382,7 +387,8 @@
   /* ---------------- Animated map (page type "zoom") ---------------- */
   // Five layers centred on Central America: A = the Americas (page frame), M = Mexico
   // and the Caribbean, B = Central America in detail (M and B are 160 % of the page so
-  // their edges never show), then Honduras and El Salvador light up, then the flags.
+  // their edges never show), then Honduras and El Salvador light up, then the flags,
+  // then the two cities (Comayagua, Sonsonate).
   // One number drives everything: z, the zoom of the Americas map (1 -> s).
   // A is drawn at z, M at z / sm and B at z / s; each layer fades in when it is big
   // enough to cover the page and the layer behind it fades out.
@@ -407,6 +413,7 @@
     set("hn", sB, cHN, ` translate(${(1 - cHN) * 6}%, ${-(1 - cHN) * 4}%)`);
     set("sv", sB, cSV, ` translate(${-(1 - cSV) * 6}%, ${(1 - cSV) * 4}%)`);
     pg.querySelectorAll(".zflag").forEach((f, k) => f.classList.toggle("on", tail > 0.62 + k * 0.16));
+    $(".zv", pg).classList.toggle("on", tail >= 1);   // then the two cities (short fade, see CSS)
     $(".zring", pg).classList.toggle("off", t > 0);
   }
   function zoomPlay(pg) {

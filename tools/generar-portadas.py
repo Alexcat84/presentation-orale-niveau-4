@@ -27,6 +27,9 @@ W, H = 1600, 900
 GOLD, VIOLET, CRIMSON, INCENSE, PALM = "#e9b949", "#5a1f8e", "#b3122e", "#f6efe2", "#5fb46f"
 NIGHT, WOOD, DARK = "#12061f", "#8a5a2b", "#2a1810"
 MX, MY, MR = 1170, 450, 318          # medallón del motivo
+# el medallón se dibuja en (MX, MY) con radio MR y luego se coloca, más pequeño, en MPOS
+# para dejar sitio a la columna de texto (título y viñetas) a la izquierda
+MPOS, MS = (1215, 450), 0.8
 
 
 def mix(a, b, t):
@@ -76,6 +79,7 @@ def carpet(c, motif):
     for x, y in ((1520 - 40, 130), (1520 - 40, 770)):
         o.append(rosette(x, y, 46, c))
     # medallón: corona de pétalos y disco oscuro con el motivo
+    o.append(f'<g transform="translate({MPOS[0]} {MPOS[1]}) scale({MS}) translate({-MX} {-MY})">')
     for k in range(32):
         o.append(f'<ellipse cx="{MX}" cy="{MY - MR - 6}" rx="22" ry="40" fill="{GOLD if k % 2 else c}" transform="rotate({k * 360 / 32} {MX} {MY})"/>')
     for k in range(64):
@@ -83,7 +87,7 @@ def carpet(c, motif):
         o.append(f'<circle cx="{MX + (MR - 26) * math.cos(a):.1f}" cy="{MY + (MR - 26) * math.sin(a):.1f}" r="4.5" fill="{INCENSE}" opacity=".8"/>')
     o.append(f'<circle cx="{MX}" cy="{MY}" r="{MR - 44}" fill="{mix(c, NIGHT, .18)}" stroke="{GOLD}" stroke-width="6"/>')
     o.append(f'<circle cx="{MX}" cy="{MY}" r="{MR - 44}" fill="url(#g)"/>')
-    o.append(f'<g transform="translate({MX} {MY})">{motif}</g>')
+    o.append(f'<g transform="translate({MX} {MY})">{motif}</g></g>')
     o.append(f'<rect width="{W}" height="{H}" fill="url(#g)"/>')
     return "".join(o) + "</svg>"
 
